@@ -54,13 +54,13 @@ export async function testConnection() {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.warn('ArkAja Studio: Firebase client is offline, check connection.');
+      console.warn('Zynthe Studio: Firebase client is offline, check connection.');
     }
   }
 }
 testConnection();
 
-// Persist ArkAja Studio metadata in Firestore (runs only when studio owner is authenticated)
+// Persist Zynthe Studio metadata in Firestore (runs only when studio owner is authenticated)
 export async function initializeStudioMetadata() {
   if (
     !auth.currentUser ||
@@ -73,12 +73,12 @@ export async function initializeStudioMetadata() {
     await setDoc(
       studioRef,
       {
-        name: 'ArkAja Studio',
-        studioName: 'ArkAja Studio',
-        displayName: 'ArkAja Studio',
-        tagline: 'Creative content for brands with something to say.',
+        name: 'Zynthe Studio',
+        studioName: 'Zynthe Studio',
+        displayName: 'Zynthe Studio',
+        tagline: 'Create. Innovate. Evolve.',
         positioning: 'AI-assisted creative production. Human-led art direction.',
-        email: 'arkajastudio@gmail.com',
+        email: 'divyaam2008@gmail.com',
         databaseId: configData.firestoreDatabaseId,
         projectId: configData.projectId,
         updatedAt: serverTimestamp(),

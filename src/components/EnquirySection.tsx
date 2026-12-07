@@ -392,7 +392,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
         mailtoUrl: result.mailtoUrl,
         whatsappUrl: result.whatsappUrl,
         formattedMessage: result.formattedMessage,
-        message: result.message || 'Your enquiry has been received and forwarded to arkajastudio@gmail.com.',
+        message: result.message || 'Your enquiry has been received and forwarded to Zynthe Studio.',
         selectedServices: formData.neededServices,
         pricingSummary: pricingAnalysis.summaryText,
         fixedSubtotal: pricingAnalysis.fixedSubtotal,
@@ -401,9 +401,9 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
       setSubmitSuccess(true);
     } catch (err) {
       // Direct client fallback to mailto & Firestore
-      const fallbackSubject = encodeURIComponent(`Project Commission: ${formData.brandName} [${generatedId}]`);
+      const fallbackSubject = encodeURIComponent(`Zynthe Studio Project Commission: ${formData.brandName} [${generatedId}]`);
       const fallbackFormatted = [
-        `✨ NEW ARKAJA STUDIO PROJECT ENQUIRY [${generatedId}]`,
+        `✨ NEW ZYNTHE STUDIO PROJECT ENQUIRY [${generatedId}]`,
         `==================================================`,
         `Client Name: ${formData.fullName}`,
         `Brand Name: ${formData.brandName}`,
@@ -423,8 +423,8 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
         `Reference Links: ${formData.referenceLinks || 'None'}`,
       ].join('\n');
       const fallbackBody = encodeURIComponent(fallbackFormatted);
-      const fallbackGmail = `https://mail.google.com/mail/?view=cm&fs=1&to=arkajastudio@gmail.com&su=${fallbackSubject}&body=${fallbackBody}`;
-      const fallbackMailto = `mailto:arkajastudio@gmail.com?subject=${fallbackSubject}&body=${fallbackBody}`;
+      const fallbackGmail = `https://mail.google.com/mail/?view=cm&fs=1&to=divyaam2008@gmail.com&su=${fallbackSubject}&body=${fallbackBody}`;
+      const fallbackMailto = `mailto:divyaam2008@gmail.com?subject=${fallbackSubject}&body=${fallbackBody}`;
 
       try {
         await saveEnquiryToFirestore({
@@ -458,8 +458,8 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
     }
   };
 
-  const instagramUrl = 'https://www.instagram.com/arkajastudio/';
-  const gmailAddress = 'ARKAJASTUDIO@GMAIL.COM';
+  const instagramUrl = 'https://www.instagram.com/zynthestudio/';
+  const gmailAddress = 'DIVYAAM2008@GMAIL.COM';
 
   return (
     <section
@@ -504,7 +504,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
               }`}
             >
               <Mail className="w-3.5 h-3.5 text-[#D8C7A5]" />
-              <span>EMAIL ARKAJA ({gmailAddress})</span>
+              <span>EMAIL ZYNTHE ({gmailAddress})</span>
             </a>
 
             <a
@@ -518,7 +518,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
               }`}
             >
               <Instagram className="w-3.5 h-3.5 text-[#D8C7A5]" />
-              <span>VIEW INSTAGRAM (@arkajastudio)</span>
+              <span>VIEW INSTAGRAM (@zynthestudio)</span>
               <ArrowUpRight className="w-3 h-3 text-[#8E929A]" />
             </a>
           </div>
@@ -535,7 +535,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono tracking-widest uppercase mb-5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>DISPATCHED IN REAL TIME TO GMAIL (arkajastudio@gmail.com)</span>
+              <span>DISPATCHED IN REAL TIME TO ZYNTHE STUDIO INBOX</span>
             </div>
 
             <CheckCircle2 className="w-10 h-10 text-[#D8C7A5] mx-auto mb-4" />
@@ -547,7 +547,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                 isDark ? 'text-[#8E929A]' : 'text-[#646A77]'
               }`}
             >
-              ArkAja Studio will review your brief and get back to you promptly. Your project brief has been automatically formatted into a message and dispatched to our direct inbox.
+              Zynthe Studio will review your brief and get back to you promptly. Your project brief has been automatically formatted into a message and dispatched to our direct inbox.
               {submittedData?.id && (
                 <span className="block mt-2 font-mono text-xs text-[#D8C7A5]">
                   Reference ID: {submittedData.id}

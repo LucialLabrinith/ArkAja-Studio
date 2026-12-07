@@ -339,7 +339,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
         {/* Footer info bar */}
         <div className="px-6 py-3 border-t border-inherit flex items-center justify-between text-[11px] text-[#787E8B] font-mono">
-          <span>Search ArkAja Studio Index</span>
+          <span>Search Zynthe Studio Index</span>
           <span>Press ESC to close</span>
         </div>
       </div>

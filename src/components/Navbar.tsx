@@ -129,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               window.history.pushState(null, '', '/');
             }}
             className="group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8C7A5]"
-            aria-label="ArkAja Studio Home"
+            aria-label="Zynthe Studio Home"
           >
             <Logo variant="full" size="md" />
           </a>

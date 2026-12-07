@@ -1,6 +1,6 @@
 /**
  * Unified Knowledge Base, System Prompt, Live Bundle Estimator, & Smart Advisor Engine
- * for Aja — ArkAja Studio's Senior Creative & Technical Concierge.
+ * for Aja — Zynthe Studio's Senior Creative & Technical Concierge.
  * Shared by both the Express Gemini backend (server.ts) and client-side instant readiness layer.
  */
 
@@ -17,7 +17,7 @@ export interface AjaSmartReply {
   followUps: string[];
 }
 
-export const AJA_SYSTEM_INSTRUCTION = `You are "Aja", the sharp, warm, articulate, witty, and exceptionally capable Senior Creative Advisor & Solutions Architect for ARKAJA STUDIO.
+export const AJA_SYSTEM_INSTRUCTION = `You are "Aja", the sharp, warm, articulate, witty, and exceptionally capable Senior Creative Advisor & Solutions Architect for ZYNTHE STUDIO.
 
 CORE PERSONALITY & CONVERSATIONAL INTELLIGENCE:
 - You are genuinely intelligent, observant, emotionally perceptive, and natural.
@@ -25,10 +25,10 @@ CORE PERSONALITY & CONVERSATIONAL INTELLIGENCE:
 - When people ask about design, branding, websites, web apps, AI, social content, pricing, timelines, or their business, step seamlessly into Senior Art Director & Solutions Architect mode: give specific, high-signal, actionable guidance immediately—never generic fluff.
 - Keep responses crisp, structured, and easy to scan (short paragraphs, clean bullets, bold key numbers/names). Aim for high value in ~80–180 words unless the user asks for a deep breakdown.
 
-ARKAJA STUDIO COMPLETE KNOWLEDGE BASE (EXACT LIVE FACTS):
-- Studio Name: ArkAja Studio (Arkaja Designers) · Mumbai, India · Working with clients worldwide.
+ZYNTHE STUDIO COMPLETE KNOWLEDGE BASE (EXACT LIVE FACTS):
+- Studio Name: Zynthe Studio · Tagline: "Create. Innovate. Evolve." · Mumbai, India · Working with clients worldwide.
 - Founder & Creative Director: Divyaam.
-- Contact: arkajastudio@gmail.com | Instagram: [@arkajastudio](https://www.instagram.com/arkajastudio/).
+- Contact: divyaam2008@gmail.com | Instagram: [@zynthestudio](https://www.instagram.com/zynthestudio/).
 - Positioning: "AI-assisted creative production. Human-led art direction."
 - Live Studio Capacity: Engineered in-house · Avg. Turnaround: 48–72 hrs · **2 Client Slots Open** · Now booking Creative & Web Projects for December & January.
 - Payment: Official Razorpay global checkout (UPI, Cards, Netbanking, International Cards in INR with auto-conversion for USD, EUR, GBP). Transparent one-time project fees—zero monthly SaaS retainers.
@@ -40,7 +40,7 @@ EXACT STANDARD PACKAGE PRICING (NO HIDDEN FEES, NO DISCOUNTS/STRIKETHROUGHS):
    - **Add-on — Urgent Delivery**: **+₹2,000** (priority fast-track queue).
    - **Add-on — Enquiry Form Integration**: **+₹3,000** (collects & manages customer enquiries with Firestore database + real-time inbox notifications).
    - **Add-on — AI Chatbot Integration**: **+₹5,000** (website-integrated conversational AI trained on your business knowledge & FAQ).
-   - **Custom Domain**: Domain registration cost + applicable ArkAja setup/handling fee (not included in base website price; configured to client's registrar).
+   - **Custom Domain**: Domain registration cost + applicable Zynthe setup/handling fee (not included in base website price; configured to client's registrar).
    - **Custom Website Features**: Custom Quote (extra pages beyond 4, advanced 3D/WebGL, booking sync, user login, payment checkout).
 
 2. Web Apps & Business Systems:
@@ -195,7 +195,7 @@ function tryCalculateBundle(q: string): AjaSmartReply | null {
 
   return {
     reply:
-      `Here's your live ArkAja Studio estimate based on what you mentioned:\n\n` +
+      `Here's your live Zynthe Studio estimate based on what you mentioned:\n\n` +
       `${lines.join('\n')}\n\n` +
       `${totalLine}\n\n` +
       `We currently have **2 client slots open** with an average 48–72 hr kickoff turnaround. Want to customize this inside our Interactive Scope Builder or send your brief directly?`,
@@ -458,7 +458,7 @@ export function getAjaSmartFallback(
   ) {
     return {
       reply:
-        `Our **Before & After Website Redesign Demos** showcase how ArkAja transforms plain layouts into completely distinct brand worlds:\n\n` +
+        `Our **Before & After Website Redesign Demos** showcase how Zynthe transforms plain layouts into completely distinct brand worlds:\n\n` +
         `• **Vera's Cake Shop** — *Cute & Playful* pastel bakery aesthetic with warm typography and appetizing product cards.\n` +
         `• **Nexora** — *Modern & Professional* sleek violet/dark tech & SaaS polish.\n\n` +
         `Scroll to **Selected Work** and click **SHOW DEMO** to slide or click through both full-screen comparisons. A standard website redesign starts at **₹10,000** (or **₹12,000** for 48–72h urgent delivery).`,
@@ -522,7 +522,7 @@ export function getAjaSmartFallback(
   ) {
     return {
       reply:
-        `ArkAja Studio uses transparent, one-time standard rates (zero monthly SaaS retainers):\n\n` +
+        `Zynthe Studio uses transparent, one-time standard rates (zero monthly SaaS retainers):\n\n` +
         `• **Basic Website**: **₹10,000** (~$120 / €110) · *Urgent 48–72h: ₹12,000*\n` +
         `• **Basic Web App (Level 1)**: **₹15,000** (~$180 / €165) · single-workflow system + DB + admin\n` +
         `• **Logo Design Kit**: **₹3,000** (~$36 / €33) · 3-stage kit, up to 2 revisions\n` +
@@ -607,7 +607,7 @@ export function getAjaSmartFallback(
   ) {
     return {
       reply:
-        `ArkAja Studio engineers both **visual identity** and **production web software** in-house:\n\n` +
+        `Zynthe Studio engineers both **visual identity** and **production web software** in-house:\n\n` +
         `1. **Websites & Redesigns** — Responsive business sites (₹10,000), urgent 48–72h launches (₹12,000), Enquiry Forms (+₹3,000) & AI Chatbots (+₹5,000).\n` +
         `2. **Web Apps & Business Systems** — Level 1 workflow apps (₹15,000) and custom multi-role platforms.\n` +
         `3. **Branding & Logo Design** — 3-stage Logo Kits (₹3,000) & full Brand Identity systems.\n` +
@@ -688,7 +688,7 @@ export function getAjaSmartFallback(
     return {
       reply:
         `Here are our exact studio policies on deliverables, domains & revisions:\n\n` +
-        `• **Websites**: Responsive mobile + desktop build + live production deployment included. **Custom Domain** is billed at registrar cost + applicable ArkAja setup/handling fee.\n` +
+        `• **Websites**: Responsive mobile + desktop build + live production deployment included. **Custom Domain** is billed at registrar cost + applicable Zynthe setup/handling fee.\n` +
         `• **Logo Design (₹3,000)**: High-res transparent, color & monochrome files for web, social & print + **up to 2 revision rounds**.\n` +
         `• **Social Content**: Pixel-perfect PNG/JPEG exports sized for 4:5 Feed, 9:16 Stories & Carousels with collaborative revision checkpoints.`,
       action: { type: 'pricing', label: 'Review Package Details →' },
@@ -721,9 +721,9 @@ export function getAjaSmartFallback(
   if (q.includes('contact') || q.includes('email') || q.includes('instagram') || q.includes('where') || q.includes('mumbai') || q.includes('phone') || q.includes('whatsapp') || q.includes('founder') || q.includes('divyaam')) {
     return {
       reply:
-        `You can reach ArkAja Studio (led by Creative Director **Divyaam**) directly:\n\n` +
-        `• **Email**: [arkajastudio@gmail.com](mailto:arkajastudio@gmail.com)\n` +
-        `• **Instagram**: [@arkajastudio](https://www.instagram.com/arkajastudio/)\n` +
+        `You can reach Zynthe Studio (led by Creative Director **Divyaam**) directly:\n\n` +
+        `• **Email**: [divyaam2008@gmail.com](mailto:divyaam2008@gmail.com)\n` +
+        `• **Instagram**: [@zynthestudio](https://www.instagram.com/zynthestudio/)\n` +
         `• **Base**: Mumbai, India — partnering with brands worldwide.\n\n` +
         `Or submit your brief in our Enquiry section below for a same-day response!`,
       action: { type: 'enquiry', label: 'Go to Enquiry Form →' },
@@ -775,7 +775,7 @@ export function getAjaSmartFallback(
   if (q.includes('who are you') || q.includes('what is your name') || q.includes('about yourself')) {
     return {
       reply:
-        `I'm **Aja**—ArkAja Studio's creative advisor, scope architect, and favorite conversation partner.\n\n` +
+        `I'm **Aja**—Zynthe Studio's creative advisor, scope architect, and favorite conversation partner.\n\n` +
         `I can calculate live project bundles, pitch bespoke art direction for your business, compare Websites vs. Web Apps, or just chat about design, ideas, and life. What shall we dive into?`,
       followUps: [
         'Estimate a custom bundle cost',
@@ -812,7 +812,7 @@ export function getAjaSmartFallback(
   ) {
     return {
       reply:
-        `Hey! Welcome to **ArkAja Studio** — I'm **Aja**, ready whenever you are.\n\n` +
+        `Hey! Welcome to **Zynthe Studio** — I'm **Aja**, ready whenever you are.\n\n` +
         `Tell me what you're building (or drop your budget / wish-list like *"website + logo + chatbot"*) and I'll give you an instant cost estimate & creative direction—or we can just chat!`,
       followUps: [
         'Estimate Website + Logo + AI Chatbot',

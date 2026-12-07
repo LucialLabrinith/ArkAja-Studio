@@ -16,6 +16,7 @@ import {
 import { useTheme } from '../context/ThemeContext';
 import { LiveCakeShopDemo } from './LiveCakeShopDemo';
 import { LiveNexoraDemo } from './LiveNexoraDemo';
+import { JumpItem, KineticImage } from './KineticPrimitives';
 
 interface RedesignDemoItem {
   id: 'cute' | 'professional';
@@ -418,7 +419,7 @@ export const BeforeAfterSlider: React.FC = () => {
                   isDark ? 'text-[#D8C7A5]' : 'text-[#8C6E33]'
                 }`}
               >
-                AFTER · ARKAJA REDESIGN
+                AFTER · ZYNTHE REDESIGN
               </span>
             </div>
 
@@ -494,7 +495,7 @@ export const BeforeAfterSlider: React.FC = () => {
                   <img
                     key={`${activeDemo.id}-after`}
                     src={activeDemo.afterSrc}
-                    alt={`${activeDemo.title} — After ArkAja Studio redesign`}
+                    alt={`${activeDemo.title} — After Zynthe Studio redesign`}
                     draggable={false}
                     className="w-full h-full object-contain object-center block select-none pointer-events-none"
                   />
@@ -713,13 +714,14 @@ export const BeforeAfterSlider: React.FC = () => {
   return (
     <>
       {/* Clean Full-Width Trigger Card inside Selected Work (opens layered full-screen demo on click) */}
-      <div
-        className={`mt-14 border transition-all duration-300 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 ${
-          isDark
-            ? 'bg-[#111317] border-white/[0.10] hover:border-[#D8C7A5]/50 shadow-[0_14px_38px_-16px_rgba(0,0,0,0.6)]'
-            : 'bg-[#FFFFFF] border-[#14171A]/[0.10] hover:border-[#8C6E33]/50 shadow-[0_1px_2px_rgba(20,23,26,0.03),0_14px_34px_-16px_rgba(20,23,26,0.10)]'
-        }`}
-      >
+      <JumpItem height={52} bounce="lively" delay={0.08} className="mt-14">
+        <div
+          className={`border transition-all duration-300 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 ${
+            isDark
+              ? 'bg-[#111317] border-white/[0.10] hover:border-[#D8C7A5]/50 shadow-[0_14px_38px_-16px_rgba(0,0,0,0.6)]'
+              : 'bg-[#FFFFFF] border-[#14171A]/[0.10] hover:border-[#8C6E33]/50 shadow-[0_1px_2px_rgba(20,23,26,0.03),0_14px_34px_-16px_rgba(20,23,26,0.10)]'
+          }`}
+        >
         <div className="space-y-2 max-w-xl">
           <div className="inline-flex items-center gap-2">
             <Layers
@@ -758,33 +760,41 @@ export const BeforeAfterSlider: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="flex items-center gap-2.5">
               {REDESIGN_DEMOS.map((demo, idx) => (
-                <button
+                <motion.button
                   key={demo.id}
                   type="button"
+                  whileHover={{ y: -5 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 18 }}
                   onClick={() => openLiveDemoFor(demo.id)}
-                  className={`group relative w-28 sm:w-32 h-24 border overflow-hidden cursor-pointer transition-all hover:-translate-y-0.5 ${
+                  className={`group relative w-28 sm:w-32 h-24 border overflow-hidden cursor-pointer transition-colors ${
                     isDark
                       ? 'border-white/[0.14] hover:border-[#D8C7A5] bg-[#171A21]'
                       : 'border-[#14171A]/[0.14] hover:border-[#8C6E33] bg-[#FAF8F5]'
                   }`}
                   title={`Open Live Interactive Website: ${demo.title}`}
                 >
-                  <img
+                  <KineticImage
                     src={demo.afterSrc}
                     alt={`${demo.title} interactive website preview`}
+                    variant={idx === 0 ? 'checker' : 'strips-v'}
+                    cols={4}
+                    rows={3}
+                    stripsCount={5}
+                    delay={0.18 + idx * 0.14}
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                   />
                   <span
-                    className={`absolute top-1 left-1 px-1.5 py-0.5 text-white text-[7.5px] font-mono uppercase tracking-wider font-bold ${
+                    className={`absolute top-1 left-1 z-20 px-1.5 py-0.5 text-white text-[7.5px] font-mono uppercase tracking-wider font-bold ${
                       demo.id === 'cute' ? 'bg-[#D85A7F]' : 'bg-[#7C4DFF]'
                     }`}
                   >
                     LIVE SITE ↗
                   </span>
-                  <div className="absolute inset-x-0 bottom-0 px-1.5 py-1 bg-black/80 text-[8.5px] font-mono tracking-wider uppercase text-[#FAF8F5] truncate text-left">
+                  <div className="absolute inset-x-0 bottom-0 z-20 px-1.5 py-1 bg-black/80 text-[8.5px] font-mono tracking-wider uppercase text-[#FAF8F5] truncate text-left">
                     0{idx + 1} · {demo.title}
                   </div>
-                </button>
+                </motion.button>
               ))}
             </div>
 
@@ -824,7 +834,8 @@ export const BeforeAfterSlider: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </JumpItem>
 
       {/* Render layered full-screen comparison modal directly in document.body */}
       {typeof document !== 'undefined' ? createPortal(modalContent, document.body) : null}

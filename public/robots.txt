@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 
-# Google Search Console Verification
+# Zynthe Studio — Google Search Console Verification
 # google-site-verification=Q5NEE_LJEfFzsWzLBoNdA7DmskvRm8FixneH3x3smqU
+Sitemap: /sitemap.xml

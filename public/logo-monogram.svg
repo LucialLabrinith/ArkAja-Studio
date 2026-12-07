@@ -1,16 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-  <!-- ArkAja Studio: Interlocking AA Monogram -->
-  <g transform="translate(6, 6) scale(0.88)">
-    <!-- First 'A' (Left, Ivory/Champagne) -->
-    <path d="M 32 15 L 14 78 H 23 L 28 60 H 46 L 51 78 H 60 L 42 15 H 32 Z M 37 28 L 43.5 52 H 30.5 L 37 28 Z" 
-          fill="#F3F1EC" />
-    
-    <!-- Second 'A' (Interlocking Right, Restrained Champagne Gold #D8C7A5) -->
-    <path d="M 58 15 L 40 78 H 49 L 54 60 H 72 L 77 78 H 86 L 68 15 H 58 Z M 63 28 L 69.5 52 H 56.5 L 63 28 Z" 
-          fill="#D8C7A5" fill-opacity="0.95" />
-    
-    <!-- Editorial Interlocking Weave Overlap Accent -->
-    <path d="M 43.5 44 L 46 52 H 40.5 L 42 47 Z" fill="#F3F1EC" />
-    <path d="M 47.5 56 L 51 68 L 47 68 Z" fill="#D8C7A5" opacity="0.9" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Zynthe Studio Official Monogram: Champagne Gold Z + Orbital Sparkle -->
+  <defs>
+    <linearGradient id="zyntheGold" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E5C0" />
+      <stop offset="48%" stop-color="#C6A46A" />
+      <stop offset="100%" stop-color="#8C6B32" />
+    </linearGradient>
+    <linearGradient id="zyntheRing" x1="18" y1="106" x2="108" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C6A46A" />
+      <stop offset="50%" stop-color="#F5E4BE" />
+      <stop offset="100%" stop-color="#9A7940" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#171717" stroke="url(#zyntheGold)" stroke-width="2.5" />
+  <!-- Editorial Serif Z -->
+  <path d="M38 38H88L46 90H90L87 96H34L76 44H36L38 38Z" fill="url(#zyntheGold)" />
+  <path d="M36 44L41 38H48L38 51Z" fill="url(#zyntheGold)" opacity="0.85" />
+  <path d="M90 90L85 96H78L88 83Z" fill="url(#zyntheGold)" opacity="0.85" />
+  <!-- Orbital Swoosh -->
+  <path d="M96 36C106 46 95 72 68 89C42 105 22 104 20 93C18 82 32 64 52 53" stroke="url(#zyntheRing)" stroke-width="4.2" stroke-linecap="round" fill="none" />
+  <path d="M64 34C75 29 86 28 94 31" stroke="url(#zyntheRing)" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.8" />
+  <!-- 4-Point Signature Sparkle -->
+  <path d="M96 18L98.8 29.2L110 32L98.8 34.8L96 46L93.2 34.8L82 32L93.2 29.2L96 18Z" fill="#F8EBD0" />
 </svg>

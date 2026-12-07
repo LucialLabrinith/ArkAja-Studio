@@ -19,6 +19,7 @@ import {
   Sparkles,
   CreditCard,
 } from 'lucide-react';
+import { JumpItem, DropItem, FloatWrapper, DropWords } from './KineticPrimitives';
 
 interface PricingSectionProps {
   config: StudioPaymentConfig;
@@ -236,7 +237,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             </span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight mb-4">
-            Services &amp; Pricing Architecture
+            <DropWords text="Services & Pricing Architecture" mode="jump" stagger={0.07} />
           </h2>
           <p
             className={`font-sans text-sm sm:text-base font-light leading-relaxed mb-6 ${
@@ -296,16 +297,16 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           ))}
         </div>
 
-        {/* Master Catalog Cards */}
+        {/* Master Catalog Cards — alternating bouncy jump-up and crisp drops; signature card subtly floats */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-14 items-stretch">
-          {displayedPackages.map((pkg) => {
+          {displayedPackages.map((pkg, idx) => {
             const isSignature = pkg.popular;
             const priceInfo = getPriceDisplay(pkg);
+            const delay = (idx % 3) * 0.1;
 
-            return (
+            const pkgCard = (
               <div
-                key={pkg.id}
-                className={`p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 relative border hover:-translate-y-0.5 ${
+                className={`h-full p-8 sm:p-10 flex flex-col justify-between transition-colors duration-300 relative border ${
                   isSignature
                     ? isDark
                       ? 'border-2 border-[#D8C7A5] shadow-[0_18px_48px_-18px_rgba(0,0,0,0.75)] bg-[#121418] text-[#FAF8F5]'
@@ -420,6 +421,46 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   )}
                 </div>
               </div>
+            );
+
+            if (isSignature) {
+              return (
+                <JumpItem
+                  key={`${activeTab}-${pkg.id}`}
+                  height={66}
+                  bounce="lively"
+                  delay={delay}
+                  hoverJump
+                  className="h-full"
+                >
+                  <FloatWrapper amplitude={5} duration={5.2} className="h-full">
+                    {pkgCard}
+                  </FloatWrapper>
+                </JumpItem>
+              );
+            }
+
+            return idx % 2 === 0 ? (
+              <JumpItem
+                key={`${activeTab}-${pkg.id}`}
+                height={54}
+                bounce="lively"
+                delay={delay}
+                hoverJump
+                className="h-full"
+              >
+                {pkgCard}
+              </JumpItem>
+            ) : (
+              <DropItem
+                key={`${activeTab}-${pkg.id}`}
+                pace={idx % 3 === 1 ? 'fast' : 'slow'}
+                delay={delay}
+                hoverJump
+                className="h-full"
+              >
+                {pkgCard}
+              </DropItem>
             );
           })}
         </div>
@@ -873,7 +914,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-[#D8C7A5] shrink-0" />
             <span>
-              <strong>ArkAja Studio Standard:</strong> 100% human-directed creative execution. Dedicated project art direction on every campaign. Payments accepted in INR (₹), USD ($), and EUR (€).
+              <strong>Zynthe Studio Standard:</strong> 100% human-directed creative execution. Dedicated project art direction on every campaign. Payments accepted in INR (₹), USD ($), and EUR (€).
             </span>
           </div>
           <button

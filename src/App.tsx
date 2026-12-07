@@ -22,6 +22,7 @@ import { SearchModal } from './components/SearchModal';
 import { StudioOwnerModal } from './components/StudioOwnerModal';
 import { Footer } from './components/Footer';
 import { RevealSection } from './components/RevealSection';
+import { FloatWrapper } from './components/KineticPrimitives';
 import { Sparkles, X } from 'lucide-react';
 import { subscribeToPortfolioProjects } from './lib/firebase';
 
@@ -109,7 +110,7 @@ function StudioApp() {
           label: 'CONCEPT PROJECT',
           productionLabel: 'AI-ASSISTED CREATIVE PRODUCTION',
           tagline: p.subtitle || p.tagline || 'Editorial Brand Direction',
-          description: p.description || 'Editorial campaign visual direction created by ArkAja Studio.',
+          description: p.description || 'Editorial campaign visual direction created by Zynthe Studio.',
           services: p.deliverables || p.services || ['Bespoke creative direction'],
           creativeDirections: p.creativeDirections || [
             {
@@ -188,12 +189,12 @@ function StudioApp() {
         />
 
         {/* 2. Value Proposition */}
-        <RevealSection>
+        <RevealSection variant="jump" pace="medium">
           <ValueProp onViewServices={() => scrollToSection('services')} />
         </RevealSection>
 
         {/* 3. Selected Work (Real-time synced with Firestore) */}
-        <RevealSection>
+        <RevealSection variant="drop" pace="slow">
           <PortfolioGrid
             key={assetRefreshKey}
             projects={allPortfolioProjects}
@@ -203,7 +204,7 @@ function StudioApp() {
         </RevealSection>
 
         {/* 4. Services Section */}
-        <RevealSection>
+        <RevealSection variant="jump" pace="medium">
           <ServicesSection
             onOpenBuilder={() => scrollToSection('builder')}
             onSelectServiceForEnquiry={(svc) => handleSelectPackageForEnquiry(svc)}
@@ -211,7 +212,7 @@ function StudioApp() {
         </RevealSection>
 
         {/* 5. Custom Service Builder ("Build Your Project") */}
-        <RevealSection>
+        <RevealSection variant="drop" pace="medium">
           <ProjectBuilder
             onContinueToEnquiry={handleContinueFromBuilderToEnquiry}
             onOpenAdvisor={() => setIsAdvisorOpen(true)}
@@ -233,7 +234,7 @@ function StudioApp() {
         </RevealSection>
 
         {/* 6. Transparent Package Pricing (with Razorpay redirect logic) */}
-        <RevealSection>
+        <RevealSection variant="jump" pace="fast">
           <PricingSection
             config={studioConfig}
             onOpenBuilder={() => scrollToSection('builder')}
@@ -242,7 +243,7 @@ function StudioApp() {
         </RevealSection>
 
         {/* 7. Process Section ("How it works") */}
-        <RevealSection>
+        <RevealSection variant="drop" pace="medium">
           <ProcessSection />
         </RevealSection>
 
@@ -250,12 +251,12 @@ function StudioApp() {
         {/* <TestimonialsSection /> */}
 
         {/* 8. About Section */}
-        <RevealSection>
+        <RevealSection variant="jump" pace="medium">
           <AboutSection />
         </RevealSection>
 
         {/* 9. Dedicated Enquiry Section & Form */}
-        <RevealSection>
+        <RevealSection variant="rise" pace="medium">
           <EnquirySection
             prefillBuilderState={builderPrefill}
             prefillPackage={packagePrefill}
@@ -401,34 +402,36 @@ function StudioApp() {
             </div>
           )}
 
-          <button
-            onClick={() => {
-              setShowAjaStartPopup(false);
-              setIsAdvisorOpen(true);
-            }}
-            className={`px-3.5 py-2.5 border shadow-2xl flex items-center gap-2.5 transition-all duration-200 group active:scale-95 ${
-              isDark
-                ? 'bg-[#14171d] hover:bg-[#1a1e26] border-[#D8C7A5]/60 hover:border-[#D8C7A5] text-[#F3F1EC]'
-                : 'bg-[#FFFFFF] hover:bg-[#F6F2E9] border-[#A58B55]/60 hover:border-[#A58B55] text-[#14171A]'
-            }`}
-            aria-label="Open Aja, Studio Advisor"
-          >
-            <div
-              className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                isDark ? 'bg-[#1e222b]' : 'bg-[#F2ECE1]'
+          <FloatWrapper amplitude={5} duration={4.2}>
+            <button
+              onClick={() => {
+                setShowAjaStartPopup(false);
+                setIsAdvisorOpen(true);
+              }}
+              className={`px-3.5 py-2.5 border shadow-2xl flex items-center gap-2.5 transition-all duration-200 group active:scale-95 ${
+                isDark
+                  ? 'bg-[#14171d] hover:bg-[#1a1e26] border-[#D8C7A5]/60 hover:border-[#D8C7A5] text-[#F3F1EC]'
+                  : 'bg-[#FFFFFF] hover:bg-[#F6F2E9] border-[#A58B55]/60 hover:border-[#A58B55] text-[#14171A]'
               }`}
+              aria-label="Open Aja, Studio Advisor"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#D8C7A5] group-hover:rotate-12 transition-transform" />
-            </div>
-            <div className="text-left hidden sm:block">
-              <span className="text-[11px] tracking-[0.16em] uppercase font-medium block leading-none">
-                AJA · ADVISOR
-              </span>
-              <span className="text-[9px] text-[#D8C7A5] tracking-widest uppercase font-mono leading-none mt-0.5 block">
-                ASK ANYTHING
-              </span>
-            </div>
-          </button>
+              <div
+                className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                  isDark ? 'bg-[#1e222b]' : 'bg-[#F2ECE1]'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#D8C7A5] group-hover:rotate-12 transition-transform" />
+              </div>
+              <div className="text-left hidden sm:block">
+                <span className="text-[11px] tracking-[0.16em] uppercase font-medium block leading-none">
+                  AJA · ADVISOR
+                </span>
+                <span className="text-[9px] text-[#D8C7A5] tracking-widest uppercase font-mono leading-none mt-0.5 block">
+                  ASK ANYTHING
+                </span>
+              </div>
+            </button>
+          </FloatWrapper>
         </div>
       )}
     </div>

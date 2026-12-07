@@ -208,7 +208,7 @@ export const LiveNexoraDemo: React.FC<LiveNexoraDemoProps> = ({
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 w-full h-full max-w-[1440px] flex flex-col border border-[#7C4DFF]/45 bg-[#F8F5FC] shadow-[0_32px_100px_-15px_rgba(0,0,0,0.92)] overflow-hidden"
           >
-            {/* 1. ArkAja Studio Interactive Demo Top Banner */}
+            {/* 1. Zynthe Studio Interactive Demo Top Banner */}
             <div className="px-3 sm:px-5 py-2 bg-[#13111C] text-[#FAF8F5] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-violet-500/20 border border-violet-400/45 text-violet-200 text-[9.5px] font-mono uppercase tracking-[0.16em] font-semibold">
@@ -269,7 +269,7 @@ export const LiveNexoraDemo: React.FC<LiveNexoraDemoProps> = ({
               </div>
 
               <span className="text-[9.5px] font-mono uppercase tracking-wider text-[#6D638A] hidden md:inline">
-                Coded by ArkAja Studio
+                Coded by Zynthe Studio
               </span>
             </div>
 
@@ -812,7 +812,7 @@ export const LiveNexoraDemo: React.FC<LiveNexoraDemoProps> = ({
                     onClick={handleBuildForMyBusiness}
                     className="text-[#D8C7A5] hover:underline font-medium inline-flex items-center gap-1 cursor-pointer"
                   >
-                    <span>Want a modern tech website like this? Talk to ArkAja Studio</span>
+                    <span>Want a modern tech website like this? Talk to Zynthe Studio</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -875,7 +875,7 @@ export const LiveNexoraDemo: React.FC<LiveNexoraDemoProps> = ({
                             onClick={handleBuildForMyBusiness}
                             className="w-full py-2.5 rounded-xl bg-[#171324] hover:bg-[#7C4DFF] text-white text-xs font-semibold transition-colors cursor-pointer"
                           >
-                            Build a SaaS Website Like This with ArkAja →
+                            Build a SaaS Website Like This with Zynthe →
                           </button>
                         </div>
                       ) : (

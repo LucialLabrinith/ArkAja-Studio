@@ -4,6 +4,7 @@ import { BUSINESS_LAUNCH_PACKAGE } from '../data/pricingData';
 import { useTheme } from '../context/ThemeContext';
 import { Logo } from './Logo';
 import { ArrowUpRight, ArrowRight, Check, Layers, Code, Bot, Palette, Globe, Rocket } from 'lucide-react';
+import { DropItem, JumpItem, DropWords, type DropPace } from './KineticPrimitives';
 
 interface ServicesSectionProps {
   onOpenBuilder: () => void;
@@ -77,7 +78,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight">
-              Design, Development &amp; AI Solutions
+              <DropWords text="Design, Development & AI Solutions" mode="jump" stagger={0.06} />
             </h2>
           </div>
           <p
@@ -110,82 +111,109 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           ))}
         </div>
 
-        {/* 8 Services Grid */}
+        {/* 8 Services Grid — alternating varied-pace drops & buoyant jumps */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 mb-14">
-          {filteredServices.map((service) => (
-            <div
-              key={service.id}
-              className={`p-8 sm:p-10 border transition-all duration-300 flex flex-col justify-between group hover:-translate-y-0.5 ${
-                isDark
-                  ? 'bg-[#121418] border-white/[0.09] hover:border-[#D8C7A5]/60 shadow-[0_8px_28px_-14px_rgba(0,0,0,0.55)]'
-                  : 'bg-[#FFFFFF] border-[#14171A]/[0.09] hover:border-[#A58B55]/60 shadow-[0_1px_2px_rgba(20,23,26,0.03),0_10px_28px_-14px_rgba(20,23,26,0.09)]'
-              }`}
-            >
-              <div>
-                {/* Card Top Meta */}
-                <div className="flex items-center justify-between mb-4 pb-4 border-b border-inherit">
-                  <div className="flex items-center gap-2">
-                    {getServiceIcon(service.id)}
-                    <span className="text-[10px] tracking-[0.25em] uppercase font-mono opacity-60">
-                      {service.category || 'CORE SERVICE'}
-                    </span>
+          {filteredServices.map((service, idx) => {
+            const paces: DropPace[] = ['slow', 'fast', 'heavy', 'medium'];
+            const isDrop = idx % 2 === 0;
+            const delay = (idx % 4) * 0.08;
+
+            const cardContent = (
+              <div
+                className={`h-full p-8 sm:p-10 border transition-colors duration-300 flex flex-col justify-between group ${
+                  isDark
+                    ? 'bg-[#121418] border-white/[0.09] hover:border-[#D8C7A5]/60 shadow-[0_8px_28px_-14px_rgba(0,0,0,0.55)]'
+                    : 'bg-[#FFFFFF] border-[#14171A]/[0.09] hover:border-[#A58B55]/60 shadow-[0_1px_2px_rgba(20,23,26,0.03),0_10px_28px_-14px_rgba(20,23,26,0.09)]'
+                }`}
+              >
+                <div>
+                  {/* Card Top Meta */}
+                  <div className="flex items-center justify-between mb-4 pb-4 border-b border-inherit">
+                    <div className="flex items-center gap-2">
+                      {getServiceIcon(service.id)}
+                      <span className="text-[10px] tracking-[0.25em] uppercase font-mono opacity-60">
+                        {service.category || 'CORE SERVICE'}
+                      </span>
+                    </div>
+                    {service.priceText && (
+                      <span className="text-[11px] font-mono tracking-wider px-2.5 py-0.5 border border-[#D8C7A5]/40 text-[#A58B55] dark:text-[#D8C7A5] font-semibold">
+                        {service.priceText}
+                      </span>
+                    )}
                   </div>
-                  {service.priceText && (
-                    <span className="text-[11px] font-mono tracking-wider px-2.5 py-0.5 border border-[#D8C7A5]/40 text-[#A58B55] dark:text-[#D8C7A5] font-semibold">
-                      {service.priceText}
-                    </span>
-                  )}
+
+                  {/* Service Name */}
+                  <h3 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight mb-3 group-hover:text-[#D8C7A5] transition-colors">
+                    {service.title}
+                  </h3>
+
+                  {/* Short Description */}
+                  <p
+                    className={`font-sans text-sm sm:text-base font-light leading-relaxed mb-6 ${
+                      isDark ? 'text-[#B4B7BF]' : 'text-[#555B66]'
+                    }`}
+                  >
+                    {service.description}
+                  </p>
                 </div>
 
-                {/* Service Name */}
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight mb-3 group-hover:text-[#D8C7A5] transition-colors">
-                  {service.title}
-                </h3>
+                {/* What's Included & CTA */}
+                <div>
+                  <span className="text-[10px] tracking-[0.22em] uppercase font-medium block mb-3 opacity-70 font-mono">
+                    WHAT&apos;S INCLUDED:
+                  </span>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px] tracking-wide font-light opacity-90 mb-8">
+                    {service.includes.map((inc) => (
+                      <li key={inc} className="flex items-start gap-2">
+                        <Check className="w-3.5 h-3.5 text-[#D8C7A5] shrink-0 mt-0.5" />
+                        <span>{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                {/* Short Description */}
-                <p
-                  className={`font-sans text-sm sm:text-base font-light leading-relaxed mb-6 ${
-                    isDark ? 'text-[#B4B7BF]' : 'text-[#555B66]'
-                  }`}
-                >
-                  {service.description}
-                </p>
+                  {/* Card CTA */}
+                  <button
+                    type="button"
+                    onClick={() => handleCardCta(service)}
+                    className={`w-full py-3 px-4 text-[11px] tracking-[0.2em] font-medium uppercase font-mono transition-all flex items-center justify-center gap-2 active:scale-98 border ${
+                      isDark
+                        ? 'border-[#2E333D] text-[#FAF8F5] hover:border-[#D8C7A5] hover:bg-[#181B22]'
+                        : 'border-[#DDD7CD] text-[#14171A] hover:border-[#A58B55] hover:bg-[#FAF7F2]'
+                    }`}
+                  >
+                    <span>{service.ctaText || 'START A PROJECT'}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#D8C7A5] group-hover:translate-x-1 transition-transform" />
+                  </button>
+                </div>
               </div>
+            );
 
-              {/* What's Included & CTA */}
-              <div>
-                <span className="text-[10px] tracking-[0.22em] uppercase font-medium block mb-3 opacity-70 font-mono">
-                  WHAT&apos;S INCLUDED:
-                </span>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px] tracking-wide font-light opacity-90 mb-8">
-                  {service.includes.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#D8C7A5] shrink-0 mt-0.5" />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Card CTA */}
-                <button
-                  type="button"
-                  onClick={() => handleCardCta(service)}
-                  className={`w-full py-3 px-4 text-[11px] tracking-[0.2em] font-medium uppercase font-mono transition-all flex items-center justify-center gap-2 active:scale-98 border ${
-                    isDark
-                      ? 'border-[#2E333D] text-[#FAF8F5] hover:border-[#D8C7A5] hover:bg-[#181B22]'
-                      : 'border-[#DDD7CD] text-[#14171A] hover:border-[#A58B55] hover:bg-[#FAF7F2]'
-                  }`}
-                >
-                  <span>{service.ctaText || 'START A PROJECT'}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#D8C7A5] group-hover:translate-x-1 transition-transform" />
-                </button>
-              </div>
-            </div>
-          ))}
+            return isDrop ? (
+              <DropItem
+                key={`${activeCategory}-${service.id}`}
+                pace={paces[idx % paces.length]}
+                tilt={idx % 4 === 0 ? -0.8 : 0.8}
+                delay={delay}
+                hoverJump
+              >
+                {cardContent}
+              </DropItem>
+            ) : (
+              <JumpItem
+                key={`${activeCategory}-${service.id}`}
+                height={56}
+                bounce="lively"
+                delay={delay}
+                hoverJump
+              >
+                {cardContent}
+              </JumpItem>
+            );
+          })}
         </div>
 
         {/* ================================================================= */}
-        {/* THE ARKAJA DISTINCTION: WEBSITE VS. WEB APPS & BUSINESS SYSTEMS   */}
+        {/* THE ZYNTHE DISTINCTION: WEBSITE VS. WEB APPS & BUSINESS SYSTEMS   */}
         {/* ================================================================= */}
         <div
           className={`p-8 sm:p-12 border mb-10 transition-all ${

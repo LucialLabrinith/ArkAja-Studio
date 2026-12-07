@@ -291,11 +291,11 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         amount: orderData.amount,
         currency: orderData.currency || 'INR',
         order_id: resolvedOrderId,
-        name: 'ArkAja Studio',
+        name: 'Zynthe Studio',
         description: isCustomPackage
           ? `Custom Project Quoted Scope (₹${authoritativeAmountInr.toLocaleString('en-IN')})`
           : `${pkg.name} Package`,
-        image: `${window.location.origin}/arkaja-monogram.svg`,
+        image: `${window.location.origin}/zynthe-icon.png`,
         handler: async function (response: {
           razorpay_order_id?: string;
           razorpay_payment_id?: string;
@@ -304,7 +304,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           try {
             if (!response.razorpay_order_id || !response.razorpay_payment_id || !response.razorpay_signature) {
               setIsProcessing(false);
-              setErrorMessage('Incomplete payment confirmation received from Razorpay. Please contact arkajastudio@gmail.com.');
+              setErrorMessage('Incomplete payment confirmation received from Razorpay. Please contact divyaam2008@gmail.com.');
               return;
             }
 
@@ -329,7 +329,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
             if (!verifyRes.ok || !verifyData?.verified) {
               setIsProcessing(false);
               setErrorMessage(
-                `Payment signature could not be verified (${verifyData?.error || 'Verification failed'}). If debited, share Payment ID ${response.razorpay_payment_id} with arkajastudio@gmail.com.`
+                `Payment signature could not be verified (${verifyData?.error || 'Verification failed'}). If debited, share Payment ID ${response.razorpay_payment_id} with divyaam2008@gmail.com.`
               );
               return;
             }
@@ -349,7 +349,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           } catch {
             setIsProcessing(false);
             setErrorMessage(
-              `Network error while verifying payment. Please email your Payment ID (${response.razorpay_payment_id || 'N/A'}) to arkajastudio@gmail.com.`
+              `Network error while verifying payment. Please email your Payment ID (${response.razorpay_payment_id || 'N/A'}) to divyaam2008@gmail.com.`
             );
           }
         },
@@ -357,7 +357,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         notes: {
           packageId: pkg.id,
           packageName: pkg.name,
-          studio: 'ArkAja Studio',
+          studio: 'Zynthe Studio',
           amountInr: String(authoritativeAmountInr),
         },
         theme: {
@@ -403,17 +403,17 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
       .filter(Boolean)
       .join('\n');
 
-    const fallbackRefId = `ARK-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    const fallbackRefId = `ZYN-${Date.now().toString(36).toUpperCase().slice(-6)}`;
 
     try {
       let bookingId = fallbackRefId;
       let whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
-        `*ArkAja Studio Slot Reservation [${fallbackRefId}]*\n\n*Client:* ${clientName.trim()} (${clientEmail.trim()})\n*Phone:* ${clientPhone.trim() || 'Not provided'}\n*Package:* ${packageLabel}\n*Amount:* ${formattedInr} (~$${amountUsd} USD / €${amountEur} EUR)\n\nPlease share the UPI / Razorpay payment link to confirm my slot.`
+        `*Zynthe Studio Slot Reservation [${fallbackRefId}]*\n\n*Client:* ${clientName.trim()} (${clientEmail.trim()})\n*Phone:* ${clientPhone.trim() || 'Not provided'}\n*Package:* ${packageLabel}\n*Amount:* ${formattedInr} (~$${amountUsd} USD / €${amountEur} EUR)\n\nPlease share the UPI / Razorpay payment link to confirm my slot.`
       )}`;
-      let gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=arkajastudio@gmail.com&su=${encodeURIComponent(
-        `Slot Reservation & Payment Link Request: ${pkg.name} [${fallbackRefId}]`
+      let gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=divyaam2008@gmail.com&su=${encodeURIComponent(
+        `Zynthe Studio Slot Reservation: ${pkg.name} [${fallbackRefId}]`
       )}&body=${encodeURIComponent(
-        `Hi ArkAja Studio,\n\nI would like to reserve my slot and receive the UPI / Razorpay payment link:\n\nReference ID: ${fallbackRefId}\nName: ${clientName.trim()}\nEmail: ${clientEmail.trim()}\nWhatsApp / Phone: ${clientPhone.trim() || 'Not provided'}\nPackage: ${packageLabel}\nAmount: ${formattedInr} INR (~$${amountUsd} USD / €${amountEur} EUR)\n\nThank you!`
+        `Hi Zynthe Studio,\n\nI would like to reserve my slot and receive the UPI / Razorpay payment link:\n\nReference ID: ${fallbackRefId}\nName: ${clientName.trim()}\nEmail: ${clientEmail.trim()}\nWhatsApp / Phone: ${clientPhone.trim() || 'Not provided'}\nPackage: ${packageLabel}\nAmount: ${formattedInr} INR (~$${amountUsd} USD / €${amountEur} EUR)\n\nThank you!`
       )}`;
 
       const enquiryPayload = {
@@ -467,7 +467,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         gmailUrl,
       });
     } catch {
-      setErrorMessage('Could not connect to studio server. Please try again or email arkajastudio@gmail.com.');
+      setErrorMessage('Could not connect to studio server. Please try again or email divyaam2008@gmail.com.');
     } finally {
       setIsProcessing(false);
     }
@@ -610,7 +610,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
               >
                 {paymentReceipt.mode === 'razorpay'
                   ? `Our creative director will reach out via email (${clientEmail}) within 24 hours to review your references and kick off production.`
-                  : `We've sent your booking to arkajastudio@gmail.com. You'll receive a verified Razorpay / UPI payment link at ${clientEmail} shortly — or speed it up via WhatsApp/Gmail below.`}
+                  : `We've sent your booking to Zynthe Studio. You'll receive a verified Razorpay / UPI payment link at ${clientEmail} shortly — or speed it up via WhatsApp/Gmail below.`}
               </p>
             </div>
 

@@ -7,8 +7,8 @@ export const Footer: React.FC = () => {
   const { isDark } = useTheme();
   const isDarkCanvas = isDark;
 
-  const instagramUrl = 'https://www.instagram.com/arkajastudio/';
-  const gmailAddress = 'ARKAJASTUDIO@GMAIL.COM';
+  const instagramUrl = 'https://www.instagram.com/zynthestudio/';
+  const gmailAddress = 'DIVYAAM2008@GMAIL.COM';
 
   const navLinks = [
     { label: 'WORK', href: '#work' },
@@ -37,10 +37,10 @@ export const Footer: React.FC = () => {
                 isDarkCanvas ? 'text-[#FAF8F5]' : 'text-[#14171A]'
               }`}
             >
-              &ldquo;Creative content for brands with something to say.&rdquo;
+              &ldquo;Create. Innovate. Evolve.&rdquo;
             </p>
             <p className="text-xs tracking-[0.2em] uppercase font-mono opacity-80">
-              Social Content • Campaigns • Promotional Visuals
+              Web • Branding • AI • Digital Experiences
             </p>
             <div className="pt-2 text-xs font-light">
               Mumbai, India · Working with brands worldwide.
@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
                 }`}
               >
                 <Instagram className={`w-3.5 h-3.5 ${isDarkCanvas ? 'text-[#D8C7A5]' : 'text-[#8C6E33]'}`} />
-                <span>@arkajastudio</span>
+                <span>@zynthestudio</span>
                 <ArrowUpRight className="w-3 h-3 opacity-60" />
               </a>
             </div>
@@ -120,7 +120,7 @@ export const Footer: React.FC = () => {
         {/* Engineered From Scratch Trust Line & Availability Status */}
         <div className="pt-8 pb-5 border-b border-inherit/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono tracking-wide">
           <span className={isDarkCanvas ? 'text-[#C5CAD5]' : 'text-[#3F4550]'}>
-            Custom designed &amp; engineered from scratch by ArkAja Studio
+            Custom designed &amp; engineered from scratch by Zynthe Studio
           </span>
           <span
             className={`inline-flex items-center gap-2 text-[10.5px] tracking-wider uppercase font-semibold ${
@@ -140,7 +140,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Legal & Disclosure Line */}
         <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] opacity-70 font-light">
           <div>
-            © 2026 ArkAja Studio. All rights reserved.
+            © 2026 Zynthe Studio. All rights reserved.
           </div>
 
           <p className="text-center md:text-right max-w-xl text-[10.5px] leading-relaxed">

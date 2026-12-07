@@ -5,6 +5,13 @@ import { Search, ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
 import { getEmbeddedAsset } from '../data/embeddedAssets';
 import { BeforeAfterSlider } from './BeforeAfterSlider';
+import {
+  DropItem,
+  JumpItem,
+  DropWords,
+  KineticImage,
+  type ImageRevealVariant,
+} from './KineticPrimitives';
 
 interface PortfolioGridProps {
   projects: Project[];
@@ -68,14 +75,14 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight">
-              Selected Work
+              <DropWords text="Selected Work" mode="drop" stagger={0.09} />
             </h2>
             <p
               className={`font-sans text-sm sm:text-base font-light mt-2 max-w-xl ${
                 isDark ? 'text-[#8E929A]' : 'text-[#646A77]'
               }`}
             >
-              Curated concepts, brand directions and visual systems created by ArkAja Studio.
+              Curated concepts, brand directions and visual systems created by Zynthe Studio.
             </p>
           </div>
 
@@ -132,7 +139,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
           </span>
         </div>
 
-        {/* Portfolio Grid */}
+        {/* Portfolio Grid — works drop at varied paces or jump up; images reveal in strips or checkered boxes */}
         {filteredProjects.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-stretch">
             {filteredProjects.map((project, index) => {
@@ -141,9 +148,20 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
               const projectUploads = uploadedAssets[project.slug] || [];
               const firstImage = project.images[0] || projectUploads[0] || '';
 
-              return (
+              const imageVariants: ImageRevealVariant[] = [
+                'strips-v',
+                'checker',
+                'strips-h',
+                'checker-diagonal',
+              ];
+              const imageVariant = imageVariants[index % imageVariants.length];
+
+              // Alternate varied-pace drops and buoyant upward jumps across works
+              const motionSlot = index % 4;
+              const entranceDelay = (index % 3) * 0.09;
+
+              const cardInner = (
                 <article
-                  key={project.id}
                   role="button"
                   tabIndex={0}
                   onClick={() => onSelectProject(project)}
@@ -153,7 +171,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                       onSelectProject(project);
                     }
                   }}
-                  className={`${colSpan} group cursor-pointer flex flex-col justify-between border transition-all duration-300 p-6 sm:p-7 relative overflow-hidden hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A58B55] ${
+                  className={`h-full group cursor-pointer flex flex-col justify-between border transition-colors duration-300 p-6 sm:p-7 relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A58B55] ${
                     isDark
                       ? 'bg-[#111317] border-white/[0.09] hover:border-[#D8C7A5]/70 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.55)] hover:shadow-[0_20px_48px_-16px_rgba(0,0,0,0.75)]'
                       : 'bg-[#FFFFFF] border-[#14171A]/[0.09] hover:border-[#A58B55]/80 shadow-[0_1px_2px_rgba(20,23,26,0.03),0_10px_28px_-14px_rgba(20,23,26,0.10)] hover:shadow-[0_18px_40px_-16px_rgba(165,139,85,0.22)]'
@@ -171,16 +189,22 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                     </span>
                   </div>
 
-                  {/* Visual Asset Stage: Flat Raster Artwork */}
+                  {/* Visual Asset Stage: Kinetic Strip or Checkered-Box Reveal */}
                   <div
                     className={`aspect-[16/10] w-full border mb-5 overflow-hidden relative flex items-center justify-center ${
                       isDark ? 'bg-[#16181f] border-white/[0.08]' : 'bg-[#FDFBF7] border-[#14171A]/[0.08]'
                     }`}
                   >
-                    <img
+                    <KineticImage
                       src={firstImage}
                       alt={`${project.title} - ${project.tagline}`}
-                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+                      variant={imageVariant}
+                      stripsCount={imageVariant === 'strips-v' ? 7 : 6}
+                      cols={5}
+                      rows={3}
+                      delay={entranceDelay + 0.14}
+                      revealKey={`${activeCategory}-${project.id}`}
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                       loading="lazy"
                       onError={(e) => {
                         const target = e.currentTarget;
@@ -200,15 +224,15 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                           }
                         } else if (!target.dataset.finalFallback) {
                           target.dataset.finalFallback = 'true';
-                          target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%2314171d'/%3E%3Ctext x='50%25' y='50%25' fill='%23D8C7A5' font-family='serif' font-size='24' text-anchor='middle' dominant-baseline='middle'%3EARKAJA STUDIO%3C/text%3E%3C/svg%3E";
+                          target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23171717'/%3E%3Ctext x='50%25' y='50%25' fill='%23C6A46A' font-family='serif' font-size='24' text-anchor='middle' dominant-baseline='middle'%3EZYNTHE STUDIO%3C/text%3E%3C/svg%3E";
                         }
                       }}
                     />
 
                     {/* Studio Logo Watermark Stamp on Artwork */}
-                    <div className="absolute bottom-2.5 left-2.5 z-20 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 bg-black/70 backdrop-blur-md border border-[#D8C7A5]/40 text-[9px] font-mono tracking-widest text-[#D8C7A5] select-none shadow-sm">
+                    <div className="absolute bottom-2.5 left-2.5 z-20 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 bg-black/70 backdrop-blur-md border border-[#C6A46A]/40 text-[9px] font-mono tracking-widest text-[#C6A46A] select-none shadow-sm">
                       <Logo variant="monogram" size="sm" className="scale-75 origin-left" />
-                      <span className="font-semibold">ARKAJA</span>
+                      <span className="font-semibold">ZYNTHE</span>
                     </div>
 
                     {/* Gallery Count Badge */}
@@ -246,6 +270,61 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                     </div>
                   </div>
                 </article>
+              );
+
+              if (motionSlot === 0) {
+                return (
+                  <DropItem
+                    key={`${activeCategory}-${project.id}`}
+                    pace="heavy"
+                    tilt={-1.2}
+                    delay={entranceDelay}
+                    hoverJump
+                    className={colSpan}
+                  >
+                    {cardInner}
+                  </DropItem>
+                );
+              }
+              if (motionSlot === 1) {
+                return (
+                  <JumpItem
+                    key={`${activeCategory}-${project.id}`}
+                    height={68}
+                    bounce="lively"
+                    delay={entranceDelay}
+                    hoverJump
+                    className={colSpan}
+                  >
+                    {cardInner}
+                  </JumpItem>
+                );
+              }
+              if (motionSlot === 2) {
+                return (
+                  <DropItem
+                    key={`${activeCategory}-${project.id}`}
+                    pace="fast"
+                    tilt={1.1}
+                    delay={entranceDelay}
+                    hoverJump
+                    className={colSpan}
+                  >
+                    {cardInner}
+                  </DropItem>
+                );
+              }
+              return (
+                <JumpItem
+                  key={`${activeCategory}-${project.id}`}
+                  height={56}
+                  bounce="soft"
+                  delay={entranceDelay}
+                  hoverJump
+                  className={colSpan}
+                >
+                  {cardInner}
+                </JumpItem>
               );
             })}
           </div>

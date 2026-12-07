@@ -368,7 +368,7 @@ export const LiveCakeShopDemo: React.FC<LiveCakeShopDemoProps> = ({
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 w-full h-full max-w-[1440px] flex flex-col border border-[#D8C7A5]/40 bg-[#FFF9F7] shadow-[0_32px_100px_-15px_rgba(0,0,0,0.9)] overflow-hidden"
           >
-            {/* 1. ArkAja Studio Interactive Demo Top Banner */}
+            {/* 1. Zynthe Studio Interactive Demo Top Banner */}
             <div className="px-3 sm:px-5 py-2 bg-[#14171A] text-[#FAF8F5] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9.5px] font-mono uppercase tracking-[0.16em] font-semibold">
@@ -429,7 +429,7 @@ export const LiveCakeShopDemo: React.FC<LiveCakeShopDemoProps> = ({
               </div>
 
               <span className="text-[9.5px] font-mono uppercase tracking-wider text-[#8C645A] hidden md:inline">
-                Coded by ArkAja Studio
+                Coded by Zynthe Studio
               </span>
             </div>
 

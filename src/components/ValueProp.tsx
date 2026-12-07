@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Logo } from './Logo';
 import { useTheme } from '../context/ThemeContext';
+import { DropItem, JumpItem, DropWords } from './KineticPrimitives';
 
 interface ValuePropProps {
   onViewServices: () => void;
@@ -31,7 +32,7 @@ export const ValueProp: React.FC<ValuePropProps> = ({ onViewServices }) => {
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight leading-[1.14] text-balance">
-              Visuals built to make brands feel considered.
+              <DropWords text="Visuals built to make brands feel considered." mode="drop" stagger={0.06} />
             </h2>
           </div>
 
@@ -41,7 +42,7 @@ export const ValueProp: React.FC<ValuePropProps> = ({ onViewServices }) => {
                 isDarkCanvas ? 'text-[#B4B7BF]' : 'text-[#555B66]'
               }`}
             >
-              ArkAja Studio creates modern, visually-led content for emerging brands and businesses. We combine AI-assisted creative production with human art direction, visual design and content strategy to create work that feels intentional, contemporary and brand-specific.
+              Zynthe Studio builds modern websites, custom web apps, AI solutions, and visually-led brand experiences for ambitious businesses. We combine engineering precision with human art direction to craft work that feels intentional, contemporary, and brand-specific.
             </p>
             <div>
               <button
@@ -59,13 +60,13 @@ export const ValueProp: React.FC<ValuePropProps> = ({ onViewServices }) => {
           </div>
         </div>
 
-        {/* 3 Core Pillars */}
+        {/* 3 Core Pillars — staggered varied-pace drop & jump */}
         <div
           className={`grid grid-cols-1 md:grid-cols-3 gap-8 pt-10 border-t ${
             isDarkCanvas ? 'border-[#22262E]' : 'border-[#E3DDD4]'
           }`}
         >
-          <div className="flex flex-col">
+          <DropItem pace="slow" delay={0.05} hoverJump className="flex flex-col">
             <span className="text-[10px] tracking-[0.3em] font-mono text-[#D8C7A5] mb-3">
               01 / PILLAR
             </span>
@@ -79,9 +80,9 @@ export const ValueProp: React.FC<ValuePropProps> = ({ onViewServices }) => {
             >
               Campaign-ready posts, carousels, stories and promotional creatives crafted with clear editorial pacing.
             </p>
-          </div>
+          </DropItem>
 
-          <div className="flex flex-col">
+          <JumpItem height={52} bounce="lively" delay={0.16} hoverJump className="flex flex-col">
             <span className="text-[10px] tracking-[0.3em] font-mono text-[#D8C7A5] mb-3">
               02 / PILLAR
             </span>
@@ -95,9 +96,9 @@ export const ValueProp: React.FC<ValuePropProps> = ({ onViewServices }) => {
             >
               Launches, seasonal campaigns, festive moments, offers and high-impact product or service visual narratives.
             </p>
-          </div>
+          </JumpItem>
 
-          <div className="flex flex-col">
+          <DropItem pace="fast" delay={0.26} hoverJump className="flex flex-col">
             <span className="text-[10px] tracking-[0.3em] font-mono text-[#D8C7A5] mb-3">
               03 / PILLAR
             </span>
@@ -111,7 +112,7 @@ export const ValueProp: React.FC<ValuePropProps> = ({ onViewServices }) => {
             >
               Creative direction, cohesive visual systems and recognizable social identities that transcend algorithmic trends.
             </p>
-          </div>
+          </DropItem>
         </div>
       </div>
     </section>

@@ -34,7 +34,7 @@ const razorpayClient =
 
 // Ensure public upload directories exist (safe on read-only serverless FS like Vercel)
 const uploadDir = isServerless
-  ? path.join('/tmp', 'arkaja-uploads')
+  ? path.join('/tmp', 'zynthe-uploads')
   : path.resolve(process.cwd(), 'public', 'uploads');
 try {
   if (!fs.existsSync(uploadDir)) {
@@ -107,10 +107,37 @@ app.use(express.json({ limit: '25mb' }));
 app.use(express.static(path.resolve(process.cwd(), 'public')));
 app.use('/assets/portfolio', express.static(portfolioDir));
 
-// Google Search Console Site Verification file direct route
+// Google Search Console Site Verification file direct route (Zynthe Studio)
 app.get('/googlef6578e8f54a279b1.html', (_req: Request, res: Response) => {
   res.setHeader('Content-Type', 'text/html; charset=UTF-8');
   res.send('google-site-verification: googlef6578e8f54a279b1.html\n');
+});
+
+// Dynamic Sitemap XML for Google Search Console indexing
+app.get('/sitemap.xml', (req: Request, res: Response) => {
+  const host = req.get('host') || 'localhost:3000';
+  const proto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0] || req.protocol || 'https';
+  const baseUrl = (process.env.APP_URL || `${proto}://${host}`).replace(/\/$/, '');
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${baseUrl}/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/?demo=cake-shop</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${baseUrl}/?demo=nexora</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>`;
+  res.setHeader('Content-Type', 'application/xml; charset=UTF-8');
+  res.send(xml);
 });
 
 // Initialize Gemini SDK lazily with User-Agent header as required
@@ -309,9 +336,10 @@ app.get('/api/config', (_req: Request, res: Response) => {
   const isLiveKey = Boolean(isGatewayReady && RAZORPAY_KEY_ID.startsWith('rzp_live_'));
 
   res.json({
-    email: 'arkajastudio@gmail.com',
-    instagram: '@arkajastudio',
-    instagramUrl: 'https://www.instagram.com/arkajastudio/',
+    studioName: 'Zynthe Studio',
+    email: 'divyaam2008@gmail.com',
+    instagram: '@zynthestudio',
+    instagramUrl: 'https://www.instagram.com/zynthestudio/',
     location: 'Mumbai, India (Working Worldwide)',
     razorpayKeyId: isGatewayReady ? RAZORPAY_KEY_ID : '',
     isRazorpayConfigured: isGatewayReady,
@@ -366,7 +394,7 @@ async function handleCreateOrder(req: Request, res: Response) {
     const safeName = typeof clientName === 'string' ? clientName.trim().slice(0, 120) : '';
     const safeEmail = typeof clientEmail === 'string' ? clientEmail.trim().slice(0, 160) : '';
     const safePhone = typeof clientPhone === 'string' ? clientPhone.trim().slice(0, 32) : '';
-    const safePkgName = typeof packageName === 'string' ? packageName.trim().slice(0, 120) : normalizedPkgId || 'ArkAja Studio Order';
+    const safePkgName = typeof packageName === 'string' ? packageName.trim().slice(0, 120) : normalizedPkgId || 'Zynthe Studio Order';
 
     let amountPaise: number;
 
@@ -419,7 +447,7 @@ async function handleCreateOrder(req: Request, res: Response) {
         clientName: safeName,
         clientEmail: safeEmail,
         clientPhone: safePhone,
-        studio: 'ArkAja Studio',
+        studio: 'Zynthe Studio',
       },
     });
 
@@ -810,7 +838,7 @@ app.post('/api/enquiries', (req: Request, res: Response) => {
 
     // Format plain-text message for Gmail and email clients
     const formattedMessage = [
-      `✨ NEW ARKAJA STUDIO PROJECT ENQUIRY [${saved.id}]`,
+      `✨ NEW ZYNTHE STUDIO PROJECT ENQUIRY [${saved.id}]`,
       `==================================================`,
       ``,
       `1. CLIENT CONTACT INFORMATION:`,
@@ -834,25 +862,24 @@ app.post('/api/enquiries', (req: Request, res: Response) => {
       `${projectDetails}`,
       ``,
       `==================================================`,
-      `Submitted via ArkAja Studio Platform [${saved.id}]`,
+      `Submitted via Zynthe Studio Platform [${saved.id}]`,
       `Timestamp: ${new Date().toISOString()}`,
     ].filter(Boolean).join('\n');
 
-    const subjectStr = `Project Enquiry: ${brandName} [${saved.id}]`;
+    const subjectStr = `Zynthe Studio Enquiry: ${brandName} [${saved.id}]`;
     const subject = encodeURIComponent(subjectStr);
     const body = encodeURIComponent(formattedMessage);
 
     // Direct Gmail web compose URL and mailto fallback
-    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=arkajastudio@gmail.com&su=${subject}&body=${body}`;
-    const mailtoUrl = `mailto:arkajastudio@gmail.com?subject=${subject}&body=${body}`;
-    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`*New Project Brief for ArkAja Studio [${saved.id}]*\n\n*Brand:* ${brandName}\n*Client:* ${fullName} (${email})\n*Package:* ${preferredPackage}\n*Brief:* ${projectDetails}`)}`;
+    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=divyaam2008@gmail.com&su=${subject}&body=${body}`;
+    const mailtoUrl = `mailto:divyaam2008@gmail.com?subject=${subject}&body=${body}`;
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`*New Project Brief for Zynthe Studio [${saved.id}]*\n\n*Brand:* ${brandName}\n*Client:* ${fullName} (${email})\n*Package:* ${preferredPackage}\n*Brief:* ${projectDetails}`)}`;
 
-    // Forward enquiry in real time to arkajastudio@gmail.com and studio director
+    // Forward enquiry in real time to Zynthe Studio director inbox
     const emailPayload = {
       _subject: subjectStr,
       _template: 'table',
       _captcha: 'false',
-      _cc: 'divyaam2008@gmail.com',
       Client_Name: fullName,
       Brand_Name: brandName,
       Client_Email: email,
@@ -871,15 +898,6 @@ app.post('/api/enquiries', (req: Request, res: Response) => {
       Submitted_At: new Date().toISOString(),
     };
 
-    fetch('https://formsubmit.co/ajax/arkajastudio@gmail.com', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-      body: JSON.stringify(emailPayload),
-    }).catch((err) => console.warn('[Email Forwarding] arkajastudio@gmail.com note:', err?.message || err));
-
     fetch('https://formsubmit.co/ajax/divyaam2008@gmail.com', {
       method: 'POST',
       headers: {
@@ -896,7 +914,7 @@ app.post('/api/enquiries', (req: Request, res: Response) => {
       mailtoUrl,
       whatsappUrl,
       formattedMessage,
-      message: 'Thank you. Your enquiry has been received and forwarded to arkajastudio@gmail.com in real time.',
+      message: 'Thank you. Your enquiry has been received and forwarded to Zynthe Studio in real time.',
     });
   } catch (error: any) {
     console.error('Enquiry error:', error);
@@ -1161,7 +1179,7 @@ async function setupServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`ArkAja Studio server listening on http://0.0.0.0:${PORT}`);
+    console.log(`Zynthe Studio server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

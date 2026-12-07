@@ -34,7 +34,7 @@ interface StudioConciergeProps {
   onOpenBuilder: () => void;
 }
 
-const STORAGE_KEY = 'arkaja_aja_chat_v2';
+const STORAGE_KEY = 'zynthe_aja_chat_v2';
 
 const DEFAULT_FOLLOW_UPS = [
   'Estimate Website + Logo + AI Chatbot',
@@ -53,7 +53,7 @@ function createWelcomeMessage(): ChatMessage {
     id: 'init-1',
     role: 'model',
     text:
-      "Hey — I'm **Aja**, ArkAja Studio's Senior Creative Advisor & Scope Architect.\n\n" +
+      "Hey — I'm **Aja**, Zynthe Studio's Senior Creative Advisor & Scope Architect.\n\n" +
       "Tell me what you're building, drop a wish-list like *\"website + logo + chatbot\"*, or share a budget for an instant estimate and bespoke art direction — or just chat!",
     timestamp: formatTime(),
     followUps: DEFAULT_FOLLOW_UPS,
@@ -638,7 +638,7 @@ export const StudioConcierge: React.FC<StudioConciergeProps> = ({
           : 'bg-[#FFFFFF] border-[#DDD7CD] text-[#14171A]'
       }`}
       role="dialog"
-      aria-label="Aja ArkAja Studio Advisor"
+      aria-label="Aja Zynthe Studio Advisor"
     >
       {/* Header */}
       <div
@@ -866,7 +866,7 @@ export const StudioConcierge: React.FC<StudioConciergeProps> = ({
         </form>
 
         <div className="flex items-center justify-between mt-2 pt-2 border-t border-inherit text-[10px] text-[#717682]">
-          <span className="font-mono">ArkAja Concierge · Instant Estimates &amp; Direction</span>
+          <span className="font-mono">Zynthe Concierge · Instant Estimates &amp; Direction</span>
           <button
             type="button"
             onClick={() => {

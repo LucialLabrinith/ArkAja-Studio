@@ -96,7 +96,7 @@ export const WEBSITE_ADDONS: WebsiteAddon[] = [
 
 export const DOMAIN_NOTICE = {
   title: 'CUSTOM DOMAIN',
-  text: 'Domain registration cost + applicable ArkAja setup/handling fee.',
+  text: 'Domain registration cost + applicable Zynthe setup/handling fee.',
   note: 'Domain registration is not included in the basic website price. Custom domains are configured to the registrar of your choice.',
 };
 

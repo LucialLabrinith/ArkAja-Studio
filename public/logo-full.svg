@@ -1,19 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 60" fill="none">
-  <!-- ArkAja Studio: Interlocking AA Monogram + Wordmark -->
-  <g transform="translate(6, 6) scale(0.55)">
-    <!-- First 'A' -->
-    <path d="M 32 15 L 14 78 H 23 L 28 60 H 46 L 51 78 H 60 L 42 15 H 32 Z M 37 28 L 43.5 52 H 30.5 L 37 28 Z" 
-          fill="#F3F1EC" />
-    <!-- Second 'A' Interlocking -->
-    <path d="M 58 15 L 40 78 H 49 L 54 60 H 72 L 77 78 H 86 L 68 15 H 58 Z M 63 28 L 69.5 52 H 56.5 L 63 28 Z" 
-          fill="#D8C7A5" />
-    <path d="M 43.5 44 L 46 52 H 40.5 L 42 47 Z" fill="#F3F1EC" />
-  </g>
-  <!-- Wordmark -->
-  <text x="72" y="32" font-family="'Cormorant Garamond', Georgia, serif" font-size="22" font-weight="600" letter-spacing="0.22em" fill="#F3F1EC">
-    ARKAJA
-  </text>
-  <text x="73" y="47" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="500" letter-spacing="0.38em" fill="#A8A49C">
-    STUDIO
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" fill="none">
+  <!-- Zynthe Studio Official Monogram + Wordmark (Dark Mode) -->
+  <defs>
+    <linearGradient id="zg" x1="8" y1="8" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E5C0" />
+      <stop offset="50%" stop-color="#C6A46A" />
+      <stop offset="100%" stop-color="#8C6B32" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="8" width="80" height="80" rx="18" fill="#171717" stroke="url(#zg)" stroke-width="2" />
+  <path d="M27 30H62L33 66H64L62 70H24L53 34H25L27 30Z" fill="url(#zg)" />
+  <path d="M68 28C75 35 67 54 48 66C30 77 16 76 15 68C14 60 23 48 37 40" stroke="url(#zg)" stroke-width="3" stroke-linecap="round" fill="none" />
+  <path d="M68 15L70 23L78 25L70 27L68 35L66 27L58 25L66 23L68 15Z" fill="#F8EBD0" />
+  <line x1="104" y1="18" x2="104" y2="78" stroke="#C6A46A" stroke-width="1.2" opacity="0.7" />
+  <text x="122" y="49" fill="#F4F0E8" font-family="Georgia, 'Playfair Display', serif" font-size="30" letter-spacing="4">ZYNTHE</text>
+  <text x="124" y="72" fill="#C6A46A" font-family="sans-serif" font-size="12" letter-spacing="6">STUDIO</text>
 </svg>

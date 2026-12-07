@@ -201,7 +201,7 @@ export const StudioOwnerModal: React.FC<StudioOwnerModalProps> = ({
         label: 'CONCEPT PROJECT',
         productionLabel: 'AI-ASSISTED CREATIVE PRODUCTION',
         tagline: projectSubtitle.trim() || 'Contemporary Brand Direction',
-        description: projectDescription.trim() || 'Editorial campaign visual direction created by ArkAja Studio.',
+        description: projectDescription.trim() || 'Editorial campaign visual direction created by Zynthe Studio.',
         services: deliverablesArray,
         creativeDirections: [
           {
@@ -468,7 +468,7 @@ export const StudioOwnerModal: React.FC<StudioOwnerModalProps> = ({
                     <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Firestore Real-time Active" />
                   </div>
                   <h3 className="font-serif text-2xl font-normal">
-                    ArkAja Studio
+                    Zynthe Studio
                   </h3>
                   <div className="text-[11px] font-mono text-[#D8C7A5] flex items-center gap-1.5">
                     <span>{user?.email || 'Authorized Studio Director'}</span>
@@ -623,7 +623,7 @@ export const StudioOwnerModal: React.FC<StudioOwnerModalProps> = ({
                             <div>
                               <span className="opacity-50 block text-[9.5px]">CLIENT EMAIL</span>
                               <a
-                                href={`mailto:${enq.email}?subject=ArkAja Studio Project: ${enq.brandName}`}
+                                href={`mailto:${enq.email}?subject=Zynthe Studio Project: ${enq.brandName}`}
                                 className="text-[#D8C7A5] hover:underline truncate block"
                               >
                                 {enq.email}
@@ -676,7 +676,7 @@ export const StudioOwnerModal: React.FC<StudioOwnerModalProps> = ({
                           {/* Action Buttons for Director */}
                           <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-inherit">
                             <a
-                              href={`mailto:${enq.email}?subject=ArkAja Studio Creative Proposal: ${enq.brandName}&body=Hi ${enq.fullName},%0D%0A%0D%0AThank you for submitting your project brief for ${enq.brandName} to ArkAja Studio.%0D%0A%0D%0AWe reviewed your requirements...`}
+                              href={`mailto:${enq.email}?subject=Zynthe Studio Creative Proposal: ${enq.brandName}&body=Hi ${enq.fullName},%0D%0A%0D%0AThank you for submitting your project brief for ${enq.brandName} to Zynthe Studio.%0D%0A%0D%0AWe reviewed your requirements...`}
                               className="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider bg-[#D8C7A5] text-[#0b0c0e] hover:bg-white flex items-center gap-1.5 font-medium transition-colors"
                             >
                               <Mail className="w-3.5 h-3.5" />
@@ -687,7 +687,7 @@ export const StudioOwnerModal: React.FC<StudioOwnerModalProps> = ({
                               <a
                                 href={`https://wa.me/${enq.phone.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(
                                   enq.fullName
-                                )},%20this%20is%20Divyaam%20from%20ArkAja%20Studio%20regarding%20your%20project%20brief%20for%20${encodeURIComponent(
+                                )},%20this%20is%20Divyaam%20from%20Zynthe%20Studio%20regarding%20your%20project%20brief%20for%20${encodeURIComponent(
                                   enq.brandName
                                 )}.`}
                                 target="_blank"

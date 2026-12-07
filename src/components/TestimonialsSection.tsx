@@ -40,7 +40,7 @@ const SEED_TESTIMONIALS: Testimonial[] = [
     location: 'Mumbai & Bengaluru',
     serviceCategory: 'Basic Web App · Patient Booking & Admin Dashboard',
     quote:
-      'ArkAja built our clinic appointment workflow from scratch. Patients select their practitioner, pick an open slot, and our front desk manages everything through a clean, bespoke dashboard. Clean execution, rapid turnaround, and zero monthly SaaS tax.',
+      'Zynthe built our clinic appointment workflow from scratch. Patients select their practitioner, pick an open slot, and our front desk manages everything through a clean, bespoke dashboard. Clean execution, rapid turnaround, and zero monthly SaaS tax.',
     highlightMetric: '140+ Weekly Bookings Handled',
     rating: 5,
     date: 'October 2026',
@@ -105,7 +105,7 @@ const SEED_TESTIMONIALS: Testimonial[] = [
     location: 'Hyderabad',
     serviceCategory: 'Level 1 Web App · Doctor Slots & Records Dashboard',
     quote:
-      'Instead of locking us into continuous monthly SaaS subscription fees, ArkAja provided an independent appointment system with our own database and receptionist dashboard. Honest, transparent pricing and rock-solid code.',
+      'Instead of locking us into continuous monthly SaaS subscription fees, Zynthe provided an independent appointment system with our own database and receptionist dashboard. Honest, transparent pricing and rock-solid code.',
     highlightMetric: 'Saved ₹45,000/yr in SaaS Subscriptions',
     rating: 5,
     date: 'September 2026',
@@ -361,7 +361,7 @@ export const TestimonialsSection: React.FC = () => {
               Real Client Feedback.
             </h2>
             <p className="text-sm sm:text-base font-light opacity-75 mt-2 max-w-xl">
-              Authentic reviews from businesses, clinic owners, and founders who have engaged ArkAja for websites, web apps, and design scopes.
+              Authentic reviews from businesses, clinic owners, and founders who have engaged Zynthe for websites, web apps, and design scopes.
             </p>
           </div>
 
@@ -653,7 +653,7 @@ export const TestimonialsSection: React.FC = () => {
                 </div>
                 <h3 className="font-serif text-2xl font-normal">Add Your Review</h3>
                 <p className="text-xs opacity-75 font-light mt-0.5">
-                  Share your honest experience working with ArkAja Studio.
+                  Share your honest experience working with Zynthe Studio.
                 </p>
               </div>
 

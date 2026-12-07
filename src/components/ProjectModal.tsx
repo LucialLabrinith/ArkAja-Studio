@@ -4,6 +4,7 @@ import { Project } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { getEmbeddedAsset } from '../data/embeddedAssets';
 import { Logo } from './Logo';
+import { KineticImage, type ImageRevealVariant } from './KineticPrimitives';
 import {
   X,
   ChevronLeft,
@@ -372,11 +373,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                           className="w-full h-full border-0 pointer-events-auto bg-white"
                         />
                       ) : (
-                        <img
+                        <KineticImage
                           src={allImages[currentImageIndex]}
                           alt={`${project.title} - Visual ${currentImageIndex + 1}`}
-                          referrerPolicy="no-referrer"
-                          draggable={false}
+                          variant={
+                            (
+                              ['strips-v', 'checker', 'strips-h', 'checker-diagonal'] as ImageRevealVariant[]
+                            )[currentImageIndex % 4]
+                          }
+                          stripsCount={7}
+                          cols={5}
+                          rows={3}
+                          delay={0.04}
+                          immediate
+                          revealKey={`${project.id}-${currentImageIndex}`}
                           className="w-full h-full object-contain"
                           onError={(e) => handleImgFallback(e, allImages[currentImageIndex])}
                         />
@@ -386,7 +396,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     {/* Studio Stamp */}
                     <div className="absolute bottom-3 left-3 z-20 pointer-events-none flex items-center gap-1.5 px-2.5 py-1 bg-black/75 backdrop-blur-md border border-[#D8C7A5]/35 text-[9.5px] font-mono tracking-widest text-[#D8C7A5]">
                       <Logo variant="monogram" size="sm" className="scale-75 origin-left" />
-                      <span className="font-semibold">ARKAJA</span>
+                      <span className="font-semibold">ZYNTHE</span>
                     </div>
 
                     {/* Prev / Next Visual Controls */}
