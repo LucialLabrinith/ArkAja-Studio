@@ -120,7 +120,7 @@ export const Footer: React.FC = () => {
         {/* Engineered From Scratch Trust Line & Availability Status */}
         <div className="pt-8 pb-5 border-b border-inherit/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono tracking-wide">
           <span className={isDarkCanvas ? 'text-[#C5CAD5]' : 'text-[#3F4550]'}>
-            Custom designed &amp; engineered from scratch by Zynthe Studio
+            Custom designed &amp; engineered from scratch by Zynthe Designers &amp; Studios
           </span>
           <span
             className={`inline-flex items-center gap-2 text-[10.5px] tracking-wider uppercase font-semibold ${
@@ -140,7 +140,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Legal & Disclosure Line */}
         <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] opacity-70 font-light">
           <div>
-            © 2026 Zynthe Studio. All rights reserved.
+            © 2026 Zynthe Designers &amp; Studios. All rights reserved.
           </div>
 
           <p className="text-center md:text-right max-w-xl text-[10.5px] leading-relaxed">

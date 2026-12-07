@@ -1,6 +1,6 @@
 {
   "name": "ArkAja Studio Atelier",
-  "description": "Zynthe Studio builds fast, custom-coded websites, digital storefronts, WhatsApp ordering web apps, AI solutions, and brand design. Create. Innovate. Evolve.",
+  "description": "Zynthe Designers & Studios builds custom websites, ordering web apps, digital storefronts, AI solutions, and signature brand design. Create. Innovate. Evolve.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

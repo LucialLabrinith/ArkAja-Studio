@@ -54,6 +54,53 @@ function StudioApp() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Sync canonical URL, OpenGraph URLs, and Schema.org WebSite/ProfessionalService URLs dynamically for Google Search
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const origin = window.location.origin;
+    const canonicalUrl = origin + window.location.pathname;
+
+    let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+
+    const setMeta = (selector: string, attr: 'property' | 'name', key: string, content: string) => {
+      let tag = document.querySelector<HTMLMetaElement>(selector);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attr, key);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    };
+
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', `${origin}/zynthe-og-card.png`);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', `${origin}/zynthe-og-card.png`);
+
+    const jsonLdEl = document.getElementById('zynthe-jsonld');
+    if (jsonLdEl && jsonLdEl.textContent) {
+      try {
+        const parsed = JSON.parse(jsonLdEl.textContent);
+        if (Array.isArray(parsed['@graph'])) {
+          parsed['@graph'] = parsed['@graph'].map((node: Record<string, unknown>) => ({
+            ...node,
+            url: origin,
+            ...(node.logo ? { logo: `${origin}/zynthe-icon.png` } : {}),
+            ...(node.image ? { image: `${origin}/zynthe-og-card.png` } : {}),
+          }));
+          jsonLdEl.textContent = JSON.stringify(parsed);
+        }
+      } catch {
+        // Keep static JSON-LD intact if parsing fails
+      }
+    }
+  }, []);
+
   // Keyboard shortcut: Cmd+K or Ctrl+K opens search
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

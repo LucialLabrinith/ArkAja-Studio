@@ -113,6 +113,16 @@ app.get('/googlef6578e8f54a279b1.html', (_req: Request, res: Response) => {
   res.send('google-site-verification: googlef6578e8f54a279b1.html\n');
 });
 
+// Dynamic robots.txt with absolute Sitemap URL for Google Search Console
+app.get('/robots.txt', (req: Request, res: Response) => {
+  const host = req.get('host') || 'localhost:3000';
+  const proto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0] || req.protocol || 'https';
+  const baseUrl = (process.env.APP_URL || `${proto}://${host}`).replace(/\/$/, '');
+  const txt = `User-agent: *\nAllow: /\n\n# Zynthe Designers & Studios — Google Search Console Verification\n# google-site-verification=Q5NEE_LJEfFzsWzLBoNdA7DmskvRm8FixneH3x3smqU\nSitemap: ${baseUrl}/sitemap.xml\n`;
+  res.setHeader('Content-Type', 'text/plain; charset=UTF-8');
+  res.send(txt);
+});
+
 // Dynamic Sitemap XML for Google Search Console indexing
 app.get('/sitemap.xml', (req: Request, res: Response) => {
   const host = req.get('host') || 'localhost:3000';
@@ -218,7 +228,7 @@ function saveEnquiry(data: any) {
     list = [];
   }
   const enquiry = {
-    id: `ARK-${Date.now().toString(36).toUpperCase()}`,
+    id: `ZYN-${Date.now().toString(36).toUpperCase()}`,
     createdAt: new Date().toISOString(),
     ...data,
   };
