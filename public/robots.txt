@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Zynthe Designers & Studios — Google Search Console Verification
+# google-site-verification=Bet8gJSh1tr7d5YTLffweTMgACx1wFLkbllEvmcUtvQ
+# google-site-verification=Q5NEE_LJEfFzsWzLBoNdA7DmskvRm8FixneH3x3smqU
+Sitemap: https://zynthe-studio.vercel.app/sitemap.xml
