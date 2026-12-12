@@ -1,8 +1,8 @@
 import React from 'react';
-import { Instagram, Mail, Globe, ArrowUpRight } from 'lucide-react';
+import { Instagram, Mail, Globe, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { Logo } from './Logo';
 import { useTheme } from '../context/ThemeContext';
-import { DropItem, JumpItem, FloatWrapper, DropWords } from './KineticPrimitives';
+import { DropItem, JumpItem, DropWords } from './KineticPrimitives';
 
 export const AboutSection: React.FC = () => {
   const { isDark } = useTheme();
@@ -30,49 +30,101 @@ export const AboutSection: React.FC = () => {
               </h2>
             </div>
 
-            <DropItem pace="slow" delay={0.12} className="my-6">
-              <FloatWrapper amplitude={6} duration={6.0}>
-                <div
-                  className={`p-8 border transition-colors shadow-lg ${
-                    isDarkCanvas
-                      ? 'bg-[#161920] border-[#2A2E38]'
-                      : 'bg-[#FFFFFF] border-[#E2DDD5]'
-                  }`}
-                >
-                  <Logo variant="full" size="lg" forceTheme={isDarkCanvas ? 'dark' : 'light'} className="mb-6" />
-                  <div className="space-y-3.5 text-xs font-light tracking-wide">
-                    <div className="flex items-center gap-2.5 text-[#D8C7A5]">
-                      <Globe className="w-4 h-4 shrink-0" />
-                      <span>Based in Mumbai, India. Working with brands worldwide.</span>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                      <Mail className="w-4 h-4 shrink-0 text-[#D8C7A5]" />
-                      <a
-                        href="mailto:divyaam2008@gmail.com"
-                        className={`hover:text-[#D8C7A5] transition-colors uppercase font-mono tracking-widest ${
-                          isDarkCanvas ? 'text-[#FAF8F5]' : 'text-[#14171A]'
-                        }`}
-                      >
-                        DIVYAAM2008@GMAIL.COM
-                      </a>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                      <Instagram className="w-4 h-4 shrink-0 text-[#D8C7A5]" />
-                      <a
-                        href="https://www.instagram.com/zynthestudio/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`hover:text-[#D8C7A5] transition-colors inline-flex items-center gap-1 ${
-                          isDarkCanvas ? 'text-[#FAF8F5]' : 'text-[#14171A]'
-                        }`}
-                      >
-                        <span>@zynthestudio</span>
-                        <ArrowUpRight className="w-3 h-3 text-[#D8C7A5]" />
-                      </a>
-                    </div>
+            <DropItem pace="slow" delay={0.08} className="my-6">
+              <div
+                className={`p-6 sm:p-8 border transition-colors shadow-lg ${
+                  isDarkCanvas
+                    ? 'bg-[#161920] border-[#2A2E38]'
+                    : 'bg-[#FFFFFF] border-[#E2DDD5]'
+                }`}
+              >
+                <Logo variant="full" size="lg" forceTheme={isDarkCanvas ? 'dark' : 'light'} className="mb-6" />
+                <div className="space-y-3.5 text-xs font-light tracking-wide">
+                  <div className="flex items-center gap-2.5 text-[#D8C7A5]">
+                    <Globe className="w-4 h-4 shrink-0" />
+                    <span>Based in Mumbai, India. Working with brands worldwide.</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <Mail className="w-4 h-4 shrink-0 text-[#D8C7A5]" />
+                    <a
+                      href="mailto:zynthestudio@gmail.com"
+                      className={`hover:text-[#D8C7A5] transition-colors uppercase font-mono tracking-widest break-all sm:break-normal ${
+                        isDarkCanvas ? 'text-[#FAF8F5]' : 'text-[#14171A]'
+                      }`}
+                    >
+                      ZYNTHESTUDIO@GMAIL.COM
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <MessageCircle className="w-4 h-4 shrink-0 text-[#D8C7A5]" />
+                    <a
+                      href="https://wa.me/919081426784"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`hover:text-[#D8C7A5] transition-colors inline-flex items-center gap-1 ${
+                        isDarkCanvas ? 'text-[#FAF8F5]' : 'text-[#14171A]'
+                      }`}
+                    >
+                      <span>WhatsApp · +91 90814 26784</span>
+                      <ArrowUpRight className="w-3 h-3 text-[#D8C7A5]" />
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="w-4 h-4 shrink-0 fill-current text-[#D8C7A5]"
+                    >
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                    <a
+                      href="https://x.com/ZyntheStudio"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`hover:text-[#D8C7A5] transition-colors inline-flex items-center gap-1 ${
+                        isDarkCanvas ? 'text-[#FAF8F5]' : 'text-[#14171A]'
+                      }`}
+                    >
+                      <span>@ZyntheStudio</span>
+                      <ArrowUpRight className="w-3 h-3 text-[#D8C7A5]" />
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="w-4 h-4 shrink-0 fill-current text-[#D8C7A5]"
+                    >
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                    </svg>
+                    <a
+                      href="https://www.youtube.com/@ZyntheStudio"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`hover:text-[#D8C7A5] transition-colors inline-flex items-center gap-1 ${
+                        isDarkCanvas ? 'text-[#FAF8F5]' : 'text-[#14171A]'
+                      }`}
+                    >
+                      <span>YouTube · @ZyntheStudio</span>
+                      <ArrowUpRight className="w-3 h-3 text-[#D8C7A5]" />
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <Instagram className="w-4 h-4 shrink-0 text-[#D8C7A5]" />
+                    <a
+                      href="https://www.instagram.com/zynthestudio/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`hover:text-[#D8C7A5] transition-colors inline-flex items-center gap-1 ${
+                        isDarkCanvas ? 'text-[#FAF8F5]' : 'text-[#14171A]'
+                      }`}
+                    >
+                      <span>@zynthestudio</span>
+                      <ArrowUpRight className="w-3 h-3 text-[#D8C7A5]" />
+                    </a>
                   </div>
                 </div>
-              </FloatWrapper>
+              </div>
             </DropItem>
           </div>
 

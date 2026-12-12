@@ -8,6 +8,7 @@ import {
   getUserDrafts,
   STUDIO_OWNER_EMAIL,
   STUDIO_OWNER_PASSWORD,
+  isAuthorizedOwnerEmail,
 } from '../lib/firebase';
 
 interface AuthContextType {
@@ -52,9 +53,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [userEnquiries, setUserEnquiries] = useState<any[]>([]);
   const [userDrafts, setUserDrafts] = useState<any[]>([]);
 
-  const isOwner = Boolean(
-    user && user.email && user.email.toLowerCase() === STUDIO_OWNER_EMAIL.toLowerCase()
-  );
+  const isOwner = Boolean(user && isAuthorizedOwnerEmail(user.email));
 
   const loadData = async (userEmail: string, userId: string) => {
     try {
@@ -75,10 +74,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (savedOwner) {
       try {
         const parsed = JSON.parse(savedOwner);
-        if (parsed?.email?.toLowerCase() === STUDIO_OWNER_EMAIL.toLowerCase()) {
-          setUser(parsed);
+        if (isAuthorizedOwnerEmail(parsed?.email)) {
+          const normalized = {
+            ...parsed,
+            email: STUDIO_OWNER_EMAIL,
+            displayName: 'Zynthe Studio',
+          };
+          setUser(normalized);
           setLoading(false);
-          loadData(parsed.email, parsed.uid);
+          loadData(normalized.email, normalized.uid);
           return;
         }
       } catch (e) {
@@ -90,16 +94,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       if (currentUser) {
         // Enforce studio owner security constraint
-        if (currentUser.email?.toLowerCase() === STUDIO_OWNER_EMAIL.toLowerCase()) {
+        if (isAuthorizedOwnerEmail(currentUser.email)) {
           const ownerObj = {
             uid: currentUser.uid,
-            email: currentUser.email,
-            displayName: currentUser.displayName || 'Divyaam (Studio Director)',
+            email: STUDIO_OWNER_EMAIL,
+            displayName: 'Zynthe Studio',
             photoURL: currentUser.photoURL,
           };
           setUser(ownerObj);
           localStorage.setItem(OWNER_STORAGE_KEY, JSON.stringify(ownerObj));
-          await loadData(currentUser.email, currentUser.uid);
+          await loadData(STUDIO_OWNER_EMAIL, currentUser.uid);
         } else {
           // If non-owner signs in with Google, sign them out
           await signOutUser();
@@ -134,7 +138,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const cleanEmail = (email || '').trim().toLowerCase();
     const cleanPass = (pass || '').trim();
 
-    if (cleanEmail !== STUDIO_OWNER_EMAIL.toLowerCase() || cleanPass !== STUDIO_OWNER_PASSWORD) {
+    if (!isAuthorizedOwnerEmail(cleanEmail) || cleanPass !== STUDIO_OWNER_PASSWORD) {
       return {
         success: false,
         error: 'Access Denied: Invalid director credentials. Only the authorized studio director can access this portal.',
@@ -142,9 +146,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     const ownerUser = {
-      uid: 'studio-director-divyaam',
+      uid: 'studio-director-zynthe',
       email: STUDIO_OWNER_EMAIL,
-      displayName: 'Divyaam (Studio Director)',
+      displayName: 'Zynthe Studio',
       photoURL: null,
     };
 
@@ -161,13 +165,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (signedIn && signedIn.email) {
         const ownerObj = {
           uid: signedIn.uid,
-          email: signedIn.email,
-          displayName: signedIn.displayName || 'Divyaam (Studio Director)',
+          email: STUDIO_OWNER_EMAIL,
+          displayName: 'Zynthe Studio',
           photoURL: signedIn.photoURL,
         };
         setUser(ownerObj);
         localStorage.setItem(OWNER_STORAGE_KEY, JSON.stringify(ownerObj));
-        await loadData(signedIn.email, signedIn.uid);
+        await loadData(STUDIO_OWNER_EMAIL, signedIn.uid);
       }
     } catch (error) {
       console.error('Sign-in failed:', error);

@@ -7,6 +7,7 @@ import { Logo } from './Logo';
 import {
   Mail,
   Instagram,
+  MessageCircle,
   ArrowUpRight,
   Send,
   CheckCircle2,
@@ -343,7 +344,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
     e.preventDefault();
     setIsSubmitting(true);
 
-    const generatedId = `ARK-${Date.now().toString(36).toUpperCase()}`;
+    const generatedId = `ZYN-${Date.now().toString(36).toUpperCase()}`;
 
     try {
       // 1. Send to server backend
@@ -423,8 +424,11 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
         `Reference Links: ${formData.referenceLinks || 'None'}`,
       ].join('\n');
       const fallbackBody = encodeURIComponent(fallbackFormatted);
-      const fallbackGmail = `https://mail.google.com/mail/?view=cm&fs=1&to=divyaam2008@gmail.com&su=${fallbackSubject}&body=${fallbackBody}`;
-      const fallbackMailto = `mailto:divyaam2008@gmail.com?subject=${fallbackSubject}&body=${fallbackBody}`;
+      const fallbackGmail = `https://mail.google.com/mail/?view=cm&fs=1&to=zynthestudio@gmail.com&su=${fallbackSubject}&body=${fallbackBody}`;
+      const fallbackMailto = `mailto:zynthestudio@gmail.com?subject=${fallbackSubject}&body=${fallbackBody}`;
+      const fallbackWhatsapp = `https://wa.me/919081426784?text=${encodeURIComponent(
+        `*New Project Brief for Zynthe Studio [${generatedId}]*\n\n*Brand:* ${formData.brandName}\n*Client:* ${formData.fullName} (${formData.email})\n*Package:* ${formData.preferredPackage}\n*Brief:* ${formData.projectDetails}`
+      )}`;
 
       try {
         await saveEnquiryToFirestore({
@@ -445,6 +449,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
         id: generatedId,
         gmailComposeUrl: fallbackGmail,
         mailtoUrl: fallbackMailto,
+        whatsappUrl: fallbackWhatsapp,
         formattedMessage: fallbackFormatted,
         message: 'Your brief is registered and dispatched in real time.',
         selectedServices: formData.neededServices,
@@ -459,12 +464,15 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
   };
 
   const instagramUrl = 'https://www.instagram.com/zynthestudio/';
-  const gmailAddress = 'DIVYAAM2008@GMAIL.COM';
+  const twitterUrl = 'https://x.com/ZyntheStudio';
+  const youtubeUrl = 'https://www.youtube.com/@ZyntheStudio';
+  const whatsappUrl = 'https://wa.me/919081426784';
+  const gmailAddress = 'ZYNTHESTUDIO@GMAIL.COM';
 
   return (
     <section
       id="enquire"
-      className={`py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b transition-colors relative ${
+      className={`py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b transition-colors relative overflow-hidden ${
         isDark
           ? 'bg-[#0b0c0e] border-[#1f2228] text-[#F3F1EC]'
           : 'bg-[#FAF8F5] border-[#E8E2D7] text-[#14171A]'
@@ -494,31 +502,88 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
           </p>
 
           {/* Direct Contact Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8">
             <a
               href={`mailto:${gmailAddress}`}
-              className={`px-5 py-2.5 text-[11px] tracking-[0.18em] font-medium border transition-colors inline-flex items-center gap-2 ${
+              className={`px-4 sm:px-5 py-2.5 text-[11px] tracking-[0.16em] font-medium border transition-colors inline-flex items-center gap-2 ${
                 isDark
                   ? 'text-[#F3F1EC] border-[#2E333B] hover:border-[#D8C7A5] bg-[#121418] hover:bg-[#181b22]'
                   : 'text-[#14171A] border-[#DCD6CA] hover:border-[#A58B55] bg-[#FFFFFF] hover:bg-[#F2ECE1]'
               }`}
             >
-              <Mail className="w-3.5 h-3.5 text-[#D8C7A5]" />
-              <span>EMAIL ZYNTHE ({gmailAddress})</span>
+              <Mail className="w-3.5 h-3.5 text-[#D8C7A5] shrink-0" />
+              <span>EMAIL ({gmailAddress})</span>
+            </a>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`px-4 sm:px-5 py-2.5 text-[11px] tracking-[0.16em] font-medium border transition-colors inline-flex items-center gap-2 ${
+                isDark
+                  ? 'text-[#F3F1EC] border-[#2E333B] hover:border-[#D8C7A5] bg-[#121418] hover:bg-[#181b22]'
+                  : 'text-[#14171A] border-[#DCD6CA] hover:border-[#A58B55] bg-[#FFFFFF] hover:bg-[#F2ECE1]'
+              }`}
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-[#D8C7A5] shrink-0" />
+              <span>WHATSAPP (+91 90814 26784)</span>
+              <ArrowUpRight className="w-3 h-3 text-[#8E929A]" />
+            </a>
+
+            <a
+              href={twitterUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`px-4 sm:px-5 py-2.5 text-[11px] tracking-[0.16em] font-medium border transition-colors inline-flex items-center gap-2 ${
+                isDark
+                  ? 'text-[#F3F1EC] border-[#2E333B] hover:border-[#D8C7A5] bg-[#121418] hover:bg-[#181b22]'
+                  : 'text-[#14171A] border-[#DCD6CA] hover:border-[#A58B55] bg-[#FFFFFF] hover:bg-[#F2ECE1]'
+              }`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="w-3.5 h-3.5 fill-current text-[#D8C7A5] shrink-0"
+              >
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              <span>X (@ZyntheStudio)</span>
+              <ArrowUpRight className="w-3 h-3 text-[#8E929A]" />
+            </a>
+
+            <a
+              href={youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`px-4 sm:px-5 py-2.5 text-[11px] tracking-[0.16em] font-medium border transition-colors inline-flex items-center gap-2 ${
+                isDark
+                  ? 'text-[#F3F1EC] border-[#2E333B] hover:border-[#D8C7A5] bg-[#121418] hover:bg-[#181b22]'
+                  : 'text-[#14171A] border-[#DCD6CA] hover:border-[#A58B55] bg-[#FFFFFF] hover:bg-[#F2ECE1]'
+              }`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="w-3.5 h-3.5 fill-current text-[#D8C7A5] shrink-0"
+              >
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+              <span>YOUTUBE (@ZyntheStudio)</span>
+              <ArrowUpRight className="w-3 h-3 text-[#8E929A]" />
             </a>
 
             <a
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`px-5 py-2.5 text-[11px] tracking-[0.18em] font-medium border transition-colors inline-flex items-center gap-2 ${
+              className={`px-4 sm:px-5 py-2.5 text-[11px] tracking-[0.16em] font-medium border transition-colors inline-flex items-center gap-2 ${
                 isDark
                   ? 'text-[#F3F1EC] border-[#2E333B] hover:border-[#D8C7A5] bg-[#121418] hover:bg-[#181b22]'
                   : 'text-[#14171A] border-[#DCD6CA] hover:border-[#A58B55] bg-[#FFFFFF] hover:bg-[#F2ECE1]'
               }`}
             >
-              <Instagram className="w-3.5 h-3.5 text-[#D8C7A5]" />
-              <span>VIEW INSTAGRAM (@zynthestudio)</span>
+              <Instagram className="w-3.5 h-3.5 text-[#D8C7A5] shrink-0" />
+              <span>INSTAGRAM (@zynthestudio)</span>
               <ArrowUpRight className="w-3 h-3 text-[#8E929A]" />
             </a>
           </div>
@@ -591,6 +656,19 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
             )}
 
             <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+              {submittedData?.whatsappUrl && (
+                <a
+                  href={submittedData.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-6 py-3 text-xs tracking-[0.2em] font-medium transition-all duration-200 inline-flex items-center justify-center gap-2 bg-[#14171A] text-[#FAF8F5] dark:bg-[#FAF8F5] dark:text-[#0b0c0e] hover:bg-[#D8C7A5] hover:text-[#0b0c0e] shadow-lg active:scale-95"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>SEND ON WHATSAPP</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                </a>
+              )}
+
               {submittedData?.gmailComposeUrl && (
                 <a
                   href={submittedData.gmailComposeUrl}
@@ -1055,7 +1133,11 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                     }`}
                   >
                     {timelines.map((t) => (
-                      <option key={t} value={t} className="bg-[#121418] text-[#F3F1EC]">
+                      <option
+                        key={t}
+                        value={t}
+                        className={isDark ? 'bg-[#121418] text-[#F3F1EC]' : 'bg-[#FFFFFF] text-[#14171A]'}
+                      >
                         {t}
                       </option>
                     ))}

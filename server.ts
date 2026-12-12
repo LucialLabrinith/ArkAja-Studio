@@ -347,9 +347,15 @@ app.get('/api/config', (_req: Request, res: Response) => {
 
   res.json({
     studioName: 'Zynthe Studio',
-    email: 'divyaam2008@gmail.com',
+    email: 'zynthestudio@gmail.com',
     instagram: '@zynthestudio',
     instagramUrl: 'https://www.instagram.com/zynthestudio/',
+    twitter: '@ZyntheStudio',
+    twitterUrl: 'https://x.com/ZyntheStudio',
+    youtube: '@ZyntheStudio',
+    youtubeUrl: 'https://www.youtube.com/@ZyntheStudio',
+    whatsappNumber: '+91 90814 26784',
+    whatsappUrl: 'https://wa.me/919081426784',
     location: 'Mumbai, India (Working Worldwide)',
     razorpayKeyId: isGatewayReady ? RAZORPAY_KEY_ID : '',
     isRazorpayConfigured: isGatewayReady,
@@ -881,11 +887,11 @@ app.post('/api/enquiries', (req: Request, res: Response) => {
     const body = encodeURIComponent(formattedMessage);
 
     // Direct Gmail web compose URL and mailto fallback
-    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=divyaam2008@gmail.com&su=${subject}&body=${body}`;
-    const mailtoUrl = `mailto:divyaam2008@gmail.com?subject=${subject}&body=${body}`;
-    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`*New Project Brief for Zynthe Studio [${saved.id}]*\n\n*Brand:* ${brandName}\n*Client:* ${fullName} (${email})\n*Package:* ${preferredPackage}\n*Brief:* ${projectDetails}`)}`;
+    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=zynthestudio@gmail.com&su=${subject}&body=${body}`;
+    const mailtoUrl = `mailto:zynthestudio@gmail.com?subject=${subject}&body=${body}`;
+    const whatsappUrl = `https://wa.me/919081426784?text=${encodeURIComponent(`*New Project Brief for Zynthe Studio [${saved.id}]*\n\n*Brand:* ${brandName}\n*Client:* ${fullName} (${email})\n*Package:* ${preferredPackage}\n*Brief:* ${projectDetails}`)}`;
 
-    // Forward enquiry in real time to Zynthe Studio director inbox
+    // Forward enquiry in real time to Zynthe Studio inbox
     const emailPayload = {
       _subject: subjectStr,
       _template: 'table',
@@ -908,14 +914,14 @@ app.post('/api/enquiries', (req: Request, res: Response) => {
       Submitted_At: new Date().toISOString(),
     };
 
-    fetch('https://formsubmit.co/ajax/divyaam2008@gmail.com', {
+    fetch('https://formsubmit.co/ajax/zynthestudio@gmail.com', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
       },
       body: JSON.stringify(emailPayload),
-    }).catch((err) => console.warn('[Email Forwarding] divyaam2008@gmail.com note:', err?.message || err));
+    }).catch((err) => console.warn('[Email Forwarding] zynthestudio@gmail.com note:', err?.message || err));
 
     res.json({
       success: true,

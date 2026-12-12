@@ -22,7 +22,10 @@ import {
 
 import configData from '../../firebase-applet-config.json';
 
-export const STUDIO_OWNER_EMAIL = 'divyaam2008@gmail.com';
+export const STUDIO_OWNER_EMAIL = 'zynthestudio@gmail.com';
+const AUTHORIZED_OWNER_EMAILS = ['zynthestudio@gmail.com', 'divyaam2008@gmail.com'];
+export const isAuthorizedOwnerEmail = (email?: string | null): boolean =>
+  Boolean(email && AUTHORIZED_OWNER_EMAILS.includes(email.trim().toLowerCase()));
 export const STUDIO_OWNER_PASSWORD = 'animefanme';
 
 const firebaseConfig = {
@@ -62,10 +65,7 @@ testConnection();
 
 // Persist Zynthe Studio metadata in Firestore (runs only when studio owner is authenticated)
 export async function initializeStudioMetadata() {
-  if (
-    !auth.currentUser ||
-    auth.currentUser.email?.toLowerCase() !== STUDIO_OWNER_EMAIL.toLowerCase()
-  ) {
+  if (!auth.currentUser || !isAuthorizedOwnerEmail(auth.currentUser.email)) {
     return;
   }
   try {
@@ -78,7 +78,7 @@ export async function initializeStudioMetadata() {
         displayName: 'Zynthe Studio',
         tagline: 'Create. Innovate. Evolve.',
         positioning: 'AI-assisted creative production. Human-led art direction.',
-        email: 'divyaam2008@gmail.com',
+        email: 'zynthestudio@gmail.com',
         databaseId: configData.firestoreDatabaseId,
         projectId: configData.projectId,
         updatedAt: serverTimestamp(),
@@ -97,7 +97,7 @@ export async function signInWithGoogle(): Promise<FirebaseUser | null> {
     const user = result.user;
     if (user) {
       // Check if the user is the authorized studio owner
-      if (user.email?.toLowerCase() !== STUDIO_OWNER_EMAIL.toLowerCase()) {
+      if (!isAuthorizedOwnerEmail(user.email)) {
         await signOut(auth);
         throw new Error('Access restricted: Only the authorized studio director is permitted to access studio management.');
       }
@@ -108,8 +108,8 @@ export async function signInWithGoogle(): Promise<FirebaseUser | null> {
         userRef,
         {
           uid: user.uid,
-          email: user.email,
-          displayName: user.displayName || 'Studio Director',
+          email: STUDIO_OWNER_EMAIL,
+          displayName: 'Zynthe Studio',
           photoURL: user.photoURL || '',
           role: 'studio_owner',
           lastLoginAt: new Date().toISOString(),
@@ -134,7 +134,7 @@ export async function signOutUser(): Promise<void> {
 // Persist Enquiry to Firestore
 export async function saveEnquiryToFirestore(enquiry: any): Promise<void> {
   try {
-    const resolvedId = String(enquiry?.id || enquiry?.enquiryId || `ARK-${Date.now().toString(36).toUpperCase()}`);
+    const resolvedId = String(enquiry?.id || enquiry?.enquiryId || `ZYN-${Date.now().toString(36).toUpperCase()}`);
     const enquiryRef = doc(db, 'enquiries', resolvedId);
     await setDoc(enquiryRef, {
       enquiryId: resolvedId,
@@ -166,15 +166,12 @@ export async function saveEnquiryToFirestore(enquiry: any): Promise<void> {
   }
 }
 
-// Real-time listener for ALL Enquiries (for Studio Owner divyaam2008@gmail.com)
+// Real-time listener for ALL Enquiries (for authorized Studio Owner)
 export function subscribeToAllEnquiries(
   onUpdate: (enquiries: any[]) => void,
   onError?: (err: Error) => void
 ): () => void {
-  if (
-    !auth.currentUser ||
-    auth.currentUser.email?.toLowerCase() !== STUDIO_OWNER_EMAIL.toLowerCase()
-  ) {
+  if (!auth.currentUser || !isAuthorizedOwnerEmail(auth.currentUser.email)) {
     return () => {};
   }
   try {
@@ -246,10 +243,7 @@ export async function addProjectToFirestore(project: {
   deliverables: string[];
   creativeDirections?: any[];
 }): Promise<void> {
-  if (
-    !auth.currentUser ||
-    auth.currentUser.email?.toLowerCase() !== STUDIO_OWNER_EMAIL.toLowerCase()
-  ) {
+  if (!auth.currentUser || !isAuthorizedOwnerEmail(auth.currentUser.email)) {
     return;
   }
   const projectRef = doc(db, 'projects', project.id);
@@ -263,10 +257,7 @@ export async function addProjectToFirestore(project: {
 
 // Delete Project from Firestore
 export async function deleteProjectFromFirestore(projectId: string): Promise<void> {
-  if (
-    !auth.currentUser ||
-    auth.currentUser.email?.toLowerCase() !== STUDIO_OWNER_EMAIL.toLowerCase()
-  ) {
+  if (!auth.currentUser || !isAuthorizedOwnerEmail(auth.currentUser.email)) {
     return;
   }
   const projectRef = doc(db, 'projects', projectId);
@@ -278,10 +269,7 @@ export async function updateEnquiryStatusInFirestore(
   enquiryId: string,
   status: 'pending_review' | 'contacted' | 'booked' | 'archived'
 ): Promise<void> {
-  if (
-    !auth.currentUser ||
-    auth.currentUser.email?.toLowerCase() !== STUDIO_OWNER_EMAIL.toLowerCase()
-  ) {
+  if (!auth.currentUser || !isAuthorizedOwnerEmail(auth.currentUser.email)) {
     return;
   }
   const enquiryRef = doc(db, 'enquiries', enquiryId);

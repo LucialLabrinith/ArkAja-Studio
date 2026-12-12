@@ -57,7 +57,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
   return (
     <section
       id="work"
-      className={`py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b transition-colors ${
+      className={`py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b transition-colors relative overflow-hidden isolate ${
         isDark
           ? 'bg-[#0b0c0e] border-[#1f2228] text-[#FAF8F5]'
           : 'bg-[#FAF8F5] border-[#E8E2D7] text-[#14171A]'
@@ -141,10 +141,10 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
 
         {/* Portfolio Grid — works drop at varied paces or jump up; images reveal in strips or checkered boxes */}
         {filteredProjects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch relative isolate">
             {filteredProjects.map((project, index) => {
               const isLarge = index === 0 || index === 3;
-              const colSpan = isLarge ? 'lg:col-span-7' : 'lg:col-span-5';
+              const colSpan = isLarge ? 'lg:col-span-7 min-w-0' : 'lg:col-span-5 min-w-0';
               const projectUploads = uploadedAssets[project.slug] || [];
               const firstImage = project.images[0] || projectUploads[0] || '';
 
@@ -158,7 +158,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
 
               // Alternate varied-pace drops and buoyant upward jumps across works
               const motionSlot = index % 4;
-              const entranceDelay = (index % 3) * 0.09;
+              const entranceDelay = (index % 2) * 0.06;
 
               const cardInner = (
                 <article
@@ -171,7 +171,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                       onSelectProject(project);
                     }
                   }}
-                  className={`h-full group cursor-pointer flex flex-col justify-between border transition-colors duration-300 p-6 sm:p-7 relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A58B55] ${
+                  className={`h-full group cursor-pointer flex flex-col justify-between border transition-colors duration-300 p-5 sm:p-7 relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A58B55] ${
                     isDark
                       ? 'bg-[#111317] border-white/[0.09] hover:border-[#D8C7A5]/70 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.55)] hover:shadow-[0_20px_48px_-16px_rgba(0,0,0,0.75)]'
                       : 'bg-[#FFFFFF] border-[#14171A]/[0.09] hover:border-[#A58B55]/80 shadow-[0_1px_2px_rgba(20,23,26,0.03),0_10px_28px_-14px_rgba(20,23,26,0.10)] hover:shadow-[0_18px_40px_-16px_rgba(165,139,85,0.22)]'
@@ -179,12 +179,12 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 >
                   {/* Top Meta Line: Category & Concept Label */}
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase font-medium">
+                    <div className="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase font-medium min-w-0 truncate">
                       <span className="text-[#A58B55] dark:text-[#D8C7A5] font-semibold">{project.category}</span>
                       <span className="opacity-40">·</span>
-                      <span className="opacity-70">{project.label}</span>
+                      <span className="opacity-70 truncate">{project.label}</span>
                     </div>
-                    <span className="font-mono text-[10px] opacity-60 tracking-widest">
+                    <span className="font-mono text-[10px] opacity-60 tracking-widest shrink-0">
                       {project.year}
                     </span>
                   </div>
@@ -199,10 +199,10 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                       src={firstImage}
                       alt={`${project.title} - ${project.tagline}`}
                       variant={imageVariant}
-                      stripsCount={imageVariant === 'strips-v' ? 7 : 6}
-                      cols={5}
+                      stripsCount={5}
+                      cols={4}
                       rows={3}
-                      delay={entranceDelay + 0.14}
+                      delay={entranceDelay + 0.08}
                       revealKey={`${activeCategory}-${project.id}`}
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                       loading="lazy"
@@ -277,7 +277,6 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                   <DropItem
                     key={`${activeCategory}-${project.id}`}
                     pace="heavy"
-                    tilt={-1.2}
                     delay={entranceDelay}
                     hoverJump
                     className={colSpan}
@@ -290,7 +289,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 return (
                   <JumpItem
                     key={`${activeCategory}-${project.id}`}
-                    height={68}
+                    height={30}
                     bounce="lively"
                     delay={entranceDelay}
                     hoverJump
@@ -305,7 +304,6 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                   <DropItem
                     key={`${activeCategory}-${project.id}`}
                     pace="fast"
-                    tilt={1.1}
                     delay={entranceDelay}
                     hoverJump
                     className={colSpan}
@@ -317,7 +315,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
               return (
                 <JumpItem
                   key={`${activeCategory}-${project.id}`}
-                  height={56}
+                  height={24}
                   bounce="soft"
                   delay={entranceDelay}
                   hoverJump

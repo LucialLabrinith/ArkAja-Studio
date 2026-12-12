@@ -46,14 +46,14 @@ export const ProcessSection: React.FC = () => {
   return (
     <section
       id="process"
-      className={`py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b transition-colors ${
+      className={`py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b transition-colors relative overflow-hidden isolate ${
         isDark
           ? 'bg-[#0b0c0e] border-[#1f2228] text-[#F3F1EC]'
           : 'bg-[#FAF8F5] border-[#E8E2D7] text-[#14171A]'
       }`}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
             <div className="flex items-center gap-3 mb-3">
               <Logo variant="full" size="sm" />
@@ -63,7 +63,7 @@ export const ProcessSection: React.FC = () => {
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight">
-              <DropWords text="How it works." mode="drop" stagger={0.09} />
+              <DropWords text="How it works." mode="drop" stagger={0.06} />
             </h2>
           </div>
           <p className="font-serif text-xl sm:text-2xl text-[#D8C7A5] font-normal italic">
@@ -71,16 +71,15 @@ export const ProcessSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 4 Steps Process Grid — plates drop down sequentially at varied gravity paces */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* 4 Steps Process Grid — plates drop down sequentially at varied paces */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative isolate">
           {steps.map((step, idx) => (
             <DropItem
               key={step.num}
               pace={step.pace}
-              tilt={step.tilt}
-              delay={idx * 0.12}
+              delay={idx * 0.08}
               hoverJump
-              className="h-full"
+              className="h-full min-w-0"
             >
               <div
                 className={`h-full p-8 border flex flex-col justify-between transition-colors duration-300 ${

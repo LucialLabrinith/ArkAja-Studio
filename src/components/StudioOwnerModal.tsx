@@ -687,7 +687,7 @@ export const StudioOwnerModal: React.FC<StudioOwnerModalProps> = ({
                               <a
                                 href={`https://wa.me/${enq.phone.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(
                                   enq.fullName
-                                )},%20this%20is%20Divyaam%20from%20Zynthe%20Studio%20regarding%20your%20project%20brief%20for%20${encodeURIComponent(
+                                )},%20this%20is%20Zynthe%20Studio%20regarding%20your%20project%20brief%20for%20${encodeURIComponent(
                                   enq.brandName
                                 )}.`}
                                 target="_blank"

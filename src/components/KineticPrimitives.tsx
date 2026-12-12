@@ -1,18 +1,19 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react';
 import { useTheme } from '../context/ThemeContext';
 
 export type DropPace = 'slow' | 'medium' | 'fast' | 'heavy';
 export type ImageRevealVariant = 'strips-v' | 'strips-h' | 'checker' | 'checker-diagonal';
 
-const PACE_SPRING: Record<
+// Crisp, contained gravity distances so cards NEVER overlap neighboring rows or headers
+const PACE_TRANSITION: Record<
   DropPace,
-  { stiffness: number; damping: number; mass: number; dropDistance: number }
+  { duration: number; dropDistance: number; ease: [number, number, number, number] }
 > = {
-  slow: { stiffness: 105, damping: 16, mass: 1.35, dropDistance: -72 },
-  medium: { stiffness: 195, damping: 17, mass: 1.0, dropDistance: -58 },
-  fast: { stiffness: 310, damping: 20, mass: 0.78, dropDistance: -46 },
-  heavy: { stiffness: 150, damping: 13, mass: 1.65, dropDistance: -84 },
+  slow: { duration: 0.62, dropDistance: -28, ease: [0.22, 1, 0.36, 1] },
+  medium: { duration: 0.46, dropDistance: -24, ease: [0.22, 1, 0.36, 1] },
+  fast: { duration: 0.32, dropDistance: -18, ease: [0.16, 1, 0.3, 1] },
+  heavy: { duration: 0.54, dropDistance: -34, ease: [0.34, 1.32, 0.64, 1] },
 };
 
 interface DropItemProps extends HTMLMotionProps<'div'> {
@@ -25,19 +26,18 @@ interface DropItemProps extends HTMLMotionProps<'div'> {
 }
 
 /**
- * Drops / falls from above into place at configurable gravity paces with a subtle spring settle.
+ * Drops / falls from above into place at configurable paces with zero layout overlap.
  */
 export const DropItem: React.FC<DropItemProps> = ({
   children,
   pace = 'medium',
   delay = 0,
-  tilt = 0,
   hoverJump = false,
   className = '',
   ...rest
 }) => {
   const prefersReducedMotion = useReducedMotion();
-  const cfg = PACE_SPRING[pace];
+  const cfg = PACE_TRANSITION[pace];
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
@@ -45,25 +45,23 @@ export const DropItem: React.FC<DropItemProps> = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: cfg.dropDistance, rotate: tilt, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
+      initial={{ opacity: 0, y: cfg.dropDistance }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{
-        type: 'spring',
-        stiffness: cfg.stiffness,
-        damping: cfg.damping,
-        mass: cfg.mass,
-        delay,
+        duration: cfg.duration,
+        delay: Math.min(delay, 0.28),
+        ease: cfg.ease,
       }}
       whileHover={
         hoverJump
           ? {
-              y: -7,
-              transition: { type: 'spring', stiffness: 420, damping: 18 },
+              y: -5,
+              transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] },
             }
           : undefined
       }
-      className={className}
+      className={`relative z-0 hover:z-10 ${className}`}
       {...rest}
     >
       {children}
@@ -81,22 +79,19 @@ interface JumpItemProps extends HTMLMotionProps<'div'> {
 }
 
 /**
- * Springs / jumps upward from below into place with buoyant overshoot.
+ * Springs / jumps upward from below into place cleanly without colliding with neighbors.
  */
 export const JumpItem: React.FC<JumpItemProps> = ({
   children,
   delay = 0,
-  height = 56,
+  height = 28,
   bounce = 'lively',
   hoverJump = false,
   className = '',
   ...rest
 }) => {
   const prefersReducedMotion = useReducedMotion();
-  const spring =
-    bounce === 'lively'
-      ? { stiffness: 260, damping: 14, mass: 0.9 }
-      : { stiffness: 210, damping: 19, mass: 1.0 };
+  const clampedHeight = Math.min(height, 34);
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
@@ -104,23 +99,23 @@ export const JumpItem: React.FC<JumpItemProps> = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: height, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
+      initial={{ opacity: 0, y: clampedHeight }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{
-        type: 'spring',
-        ...spring,
-        delay,
+        duration: bounce === 'lively' ? 0.46 : 0.52,
+        delay: Math.min(delay, 0.28),
+        ease: bounce === 'lively' ? [0.34, 1.35, 0.64, 1] : [0.22, 1, 0.36, 1],
       }}
       whileHover={
         hoverJump
           ? {
-              y: -8,
-              transition: { type: 'spring', stiffness: 430, damping: 16 },
+              y: -5,
+              transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] },
             }
           : undefined
       }
-      className={className}
+      className={`relative z-0 hover:z-10 ${className}`}
       {...rest}
     >
       {children}
@@ -137,35 +132,13 @@ interface FloatWrapperProps {
 }
 
 /**
- * Weightless continuous vertical float using GPU-only transform.
+ * Zero-JS-overhead CSS float wrapper for standalone floating accents.
  */
 export const FloatWrapper: React.FC<FloatWrapperProps> = ({
   children,
-  amplitude = 7,
-  duration = 5.4,
-  delay = 0,
   className = '',
 }) => {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      animate={{ y: [0, -amplitude, 0] }}
-      transition={{
-        duration,
-        delay,
-        repeat: Infinity,
-        ease: 'easeInOut',
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={`zynthe-float ${className}`}>{children}</div>;
 };
 
 interface DropWordsProps {
@@ -179,15 +152,15 @@ interface DropWordsProps {
 }
 
 /**
- * Splits a headline into words that drop from above or jump up sequentially at varied beats.
+ * Lightweight word-by-word drop/jump headline reveal.
  */
 export const DropWords: React.FC<DropWordsProps> = ({
   text,
   mode = 'drop',
   className = '',
   wordClassName = '',
-  stagger = 0.055,
-  delay = 0.05,
+  stagger = 0.035,
+  delay = 0.03,
   immediate = false,
 }) => {
   const prefersReducedMotion = useReducedMotion();
@@ -197,13 +170,12 @@ export const DropWords: React.FC<DropWordsProps> = ({
     return <span className={className}>{text}</span>;
   }
 
+  const fromY = mode === 'drop' ? -16 : 16;
+
   return (
     <span className={`inline ${className}`}>
       {words.map((word, idx) => {
-        // Alternate slight pace variation so words feel choreographed, not robotic
-        const fromY = mode === 'drop' ? (idx % 2 === 0 ? -38 : -24) : idx % 2 === 0 ? 34 : 22;
-        const springDamping = idx % 3 === 0 ? 13 : 16;
-        const wordDelay = delay + idx * stagger;
+        const wordDelay = delay + Math.min(idx * stagger, 0.32);
 
         const motionProps = immediate
           ? {
@@ -213,7 +185,7 @@ export const DropWords: React.FC<DropWordsProps> = ({
           : {
               initial: { opacity: 0, y: fromY },
               whileInView: { opacity: 1, y: 0 },
-              viewport: { once: true, amount: 0.25 },
+              viewport: { once: true, amount: 0.15 },
             };
 
         return (
@@ -221,12 +193,11 @@ export const DropWords: React.FC<DropWordsProps> = ({
             key={`${word}-${idx}`}
             {...motionProps}
             transition={{
-              type: 'spring',
-              stiffness: 230,
-              damping: springDamping,
+              duration: 0.38,
               delay: wordDelay,
+              ease: [0.22, 1, 0.36, 1],
             }}
-            className={`inline-block will-change-transform ${wordClassName}`}
+            className={`inline-block ${wordClassName}`}
           >
             {word}
             {idx < words.length - 1 ? '\u00A0' : ''}
@@ -254,18 +225,18 @@ interface KineticImageProps {
 }
 
 /**
- * Reveals images through either vertical/horizontal sliding strips or checkered box tiles.
- * Uses compositor-only transform + opacity curtains over the live <img> so imagery is
- * crisp, responsive, and never distorts object-cover geometry.
+ * High-performance image reveal using sliding strips or checkered box tiles.
+ * Automatically unmounts curtain DOM layers the moment the reveal completes
+ * so scrolling stays silky-smooth at 60fps on phones and laptops.
  */
 export const KineticImage: React.FC<KineticImageProps> = ({
   src,
   alt,
   variant = 'strips-v',
-  stripsCount = 6,
-  cols = 5,
+  stripsCount = 5,
+  cols = 4,
   rows = 3,
-  delay = 0.08,
+  delay = 0.05,
   immediate = false,
   revealKey,
   className = '',
@@ -275,10 +246,17 @@ export const KineticImage: React.FC<KineticImageProps> = ({
 }) => {
   const { isDark } = useTheme();
   const prefersReducedMotion = useReducedMotion();
+  const [overlayDone, setOverlayDone] = useState(false);
+
+  const effectiveKey = revealKey ?? `${src}-${variant}`;
+
+  useEffect(() => {
+    setOverlayDone(false);
+  }, [effectiveKey]);
 
   const curtainBg = isDark ? 'bg-[#111317]' : 'bg-[#FAF8F5]';
   const curtainAltBg = isDark ? 'bg-[#171a21]' : 'bg-[#F0EBE1]';
-  const borderAccent = isDark ? 'border-[#C6A46A]/25' : 'border-[#A58B55]/25';
+  const borderAccent = isDark ? 'border-[#C6A46A]/20' : 'border-[#A58B55]/20';
 
   if (prefersReducedMotion) {
     return (
@@ -287,6 +265,7 @@ export const KineticImage: React.FC<KineticImageProps> = ({
           src={src}
           alt={alt}
           loading={loading}
+          decoding="async"
           referrerPolicy="no-referrer"
           draggable={false}
           onError={onError}
@@ -296,82 +275,78 @@ export const KineticImage: React.FC<KineticImageProps> = ({
     );
   }
 
+  const clampedStrips = Math.min(stripsCount, 5);
+  const clampedCols = Math.min(cols, 4);
+  const clampedRows = Math.min(rows, 3);
+  const safeDelay = Math.min(delay, 0.22);
+
   const triggerProps = immediate
     ? { animate: 'revealed' as const }
     : {
         whileInView: 'revealed' as const,
-        viewport: { once: true, amount: 0.2 },
+        viewport: { once: true, amount: 0.15 },
       };
 
   const isStripsV = variant === 'strips-v';
   const isStripsH = variant === 'strips-h';
   const isChecker = variant === 'checker' || variant === 'checker-diagonal';
 
-  const strips = Array.from({ length: stripsCount }, (_, i) => i);
-  const cells = Array.from({ length: cols * rows }, (_, i) => ({
+  const strips = Array.from({ length: clampedStrips }, (_, i) => i);
+  const cells = Array.from({ length: clampedCols * clampedRows }, (_, i) => ({
     index: i,
-    row: Math.floor(i / cols),
-    col: i % cols,
+    row: Math.floor(i / clampedCols),
+    col: i % clampedCols,
   }));
+
+  const lastStripIndex = clampedStrips - 1;
+  const lastCellIndex = clampedCols * clampedRows - 1;
 
   return (
     <motion.div
-      key={revealKey ?? `${src}-${variant}`}
+      key={effectiveKey}
       initial="hidden"
       {...triggerProps}
       className={`relative w-full h-full overflow-hidden ${containerClassName}`}
     >
-      {/* Underlying crisp image gently settles from slight zoom as curtains open */}
-      <motion.img
+      <img
         src={src}
         alt={alt}
         loading={loading}
+        decoding="async"
         referrerPolicy="no-referrer"
         draggable={false}
         onError={onError}
-        variants={{
-          hidden: { scale: 1.09, opacity: 0.72 },
-          revealed: {
-            scale: 1,
-            opacity: 1,
-            transition: {
-              duration: 0.82,
-              delay: delay + 0.05,
-              ease: [0.22, 1, 0.36, 1],
-            },
-          },
-        }}
         className={className}
       />
 
-      {/* Mode 1: Vertical Shutter Strips — alternating drop-down & pull-up at staggered paces */}
-      {isStripsV && (
+      {/* Mode 1: Vertical Shutter Strips — unmounts automatically after reveal */}
+      {!overlayDone && isStripsV && (
         <div
           className="absolute inset-0 z-10 pointer-events-none grid"
-          style={{ gridTemplateColumns: `repeat(${stripsCount}, minmax(0, 1fr))` }}
+          style={{ gridTemplateColumns: `repeat(${clampedStrips}, minmax(0, 1fr))` }}
           aria-hidden="true"
         >
           {strips.map((i) => {
             const fromTop = i % 2 === 0;
-            const paceDuration = 0.56 + (i % 3) * 0.1;
-            const stripDelay = delay + i * 0.065;
             return (
               <motion.div
                 key={i}
                 variants={{
-                  hidden: { scaleY: 1, opacity: 1 },
+                  hidden: { scaleY: 1 },
                   revealed: {
                     scaleY: 0,
-                    opacity: 0.92,
                     transition: {
-                      duration: paceDuration,
-                      delay: stripDelay,
+                      duration: 0.42 + (i % 2) * 0.08,
+                      delay: safeDelay + i * 0.045,
                       ease: [0.76, 0, 0.24, 1],
                     },
                   },
                 }}
+                onAnimationComplete={
+                  i === lastStripIndex ? () => setOverlayDone(true) : undefined
+                }
                 style={{ transformOrigin: fromTop ? 'top center' : 'bottom center' }}
-                className={`h-full w-full will-change-transform border-r last:border-r-0 ${borderAccent} ${
+                className={`h-full w-full border-r last:border-r-0 ${borderAccent} ${
                   i % 2 === 0 ? curtainBg : curtainAltBg
                 }`}
               />
@@ -380,34 +355,34 @@ export const KineticImage: React.FC<KineticImageProps> = ({
         </div>
       )}
 
-      {/* Mode 2: Horizontal Venetian Strips — sliding alternately left and right */}
-      {isStripsH && (
+      {/* Mode 2: Horizontal Strips — unmounts automatically after reveal */}
+      {!overlayDone && isStripsH && (
         <div
           className="absolute inset-0 z-10 pointer-events-none grid"
-          style={{ gridTemplateRows: `repeat(${stripsCount}, minmax(0, 1fr))` }}
+          style={{ gridTemplateRows: `repeat(${clampedStrips}, minmax(0, 1fr))` }}
           aria-hidden="true"
         >
           {strips.map((i) => {
             const fromLeft = i % 2 === 0;
-            const paceDuration = 0.55 + (i % 3) * 0.09;
-            const stripDelay = delay + i * 0.065;
             return (
               <motion.div
                 key={i}
                 variants={{
-                  hidden: { scaleX: 1, opacity: 1 },
+                  hidden: { scaleX: 1 },
                   revealed: {
                     scaleX: 0,
-                    opacity: 0.92,
                     transition: {
-                      duration: paceDuration,
-                      delay: stripDelay,
+                      duration: 0.42 + (i % 2) * 0.08,
+                      delay: safeDelay + i * 0.045,
                       ease: [0.76, 0, 0.24, 1],
                     },
                   },
                 }}
+                onAnimationComplete={
+                  i === lastStripIndex ? () => setOverlayDone(true) : undefined
+                }
                 style={{ transformOrigin: fromLeft ? 'left center' : 'right center' }}
-                className={`w-full h-full will-change-transform border-b last:border-b-0 ${borderAccent} ${
+                className={`w-full h-full border-b last:border-b-0 ${borderAccent} ${
                   i % 2 === 0 ? curtainBg : curtainAltBg
                 }`}
               />
@@ -416,13 +391,13 @@ export const KineticImage: React.FC<KineticImageProps> = ({
         </div>
       )}
 
-      {/* Mode 3 & 4: Checkered Boxes / Mosaic Tiles — two-phase checkerboard or diagonal wave */}
-      {isChecker && (
+      {/* Mode 3 & 4: Checkered Boxes — unmounts automatically after reveal */}
+      {!overlayDone && isChecker && (
         <div
           className="absolute inset-0 z-10 pointer-events-none grid"
           style={{
-            gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-            gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
+            gridTemplateColumns: `repeat(${clampedCols}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${clampedRows}, minmax(0, 1fr))`,
           }}
           aria-hidden="true"
         >
@@ -430,26 +405,28 @@ export const KineticImage: React.FC<KineticImageProps> = ({
             const isEvenChecker = (row + col) % 2 === 0;
             const tileDelay =
               variant === 'checker'
-                ? delay + (isEvenChecker ? 0.03 : 0.19) + (col * 0.045 + row * 0.035)
-                : delay + (row + col) * 0.065;
+                ? safeDelay + (isEvenChecker ? 0.02 : 0.14) + col * 0.03
+                : safeDelay + (row + col) * 0.045;
 
             return (
               <motion.div
                 key={index}
                 variants={{
-                  hidden: { scale: 1, opacity: 1, rotate: 0 },
+                  hidden: { scale: 1, opacity: 1 },
                   revealed: {
                     scale: 0,
                     opacity: 0,
-                    rotate: isEvenChecker ? -8 : 8,
                     transition: {
-                      duration: 0.46,
+                      duration: 0.34,
                       delay: tileDelay,
                       ease: [0.22, 1, 0.36, 1],
                     },
                   },
                 }}
-                className={`w-full h-full will-change-transform border ${borderAccent} ${
+                onAnimationComplete={
+                  index === lastCellIndex ? () => setOverlayDone(true) : undefined
+                }
+                className={`w-full h-full border ${borderAccent} ${
                   isEvenChecker ? curtainBg : curtainAltBg
                 }`}
               />

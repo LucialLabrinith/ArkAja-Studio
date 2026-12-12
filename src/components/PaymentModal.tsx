@@ -25,6 +25,12 @@ export interface StudioPaymentConfig {
   email?: string;
   instagram?: string;
   instagramUrl?: string;
+  twitter?: string;
+  twitterUrl?: string;
+  youtube?: string;
+  youtubeUrl?: string;
+  whatsappNumber?: string;
+  whatsappUrl?: string;
   location?: string;
   starterUrl?: string;
   signatureUrl?: string;
@@ -304,7 +310,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           try {
             if (!response.razorpay_order_id || !response.razorpay_payment_id || !response.razorpay_signature) {
               setIsProcessing(false);
-              setErrorMessage('Incomplete payment confirmation received from Razorpay. Please contact divyaam2008@gmail.com.');
+              setErrorMessage('Incomplete payment confirmation received from Razorpay. Please contact zynthestudio@gmail.com.');
               return;
             }
 
@@ -329,7 +335,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
             if (!verifyRes.ok || !verifyData?.verified) {
               setIsProcessing(false);
               setErrorMessage(
-                `Payment signature could not be verified (${verifyData?.error || 'Verification failed'}). If debited, share Payment ID ${response.razorpay_payment_id} with divyaam2008@gmail.com.`
+                `Payment signature could not be verified (${verifyData?.error || 'Verification failed'}). If debited, share Payment ID ${response.razorpay_payment_id} with zynthestudio@gmail.com.`
               );
               return;
             }
@@ -349,7 +355,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           } catch {
             setIsProcessing(false);
             setErrorMessage(
-              `Network error while verifying payment. Please email your Payment ID (${response.razorpay_payment_id || 'N/A'}) to divyaam2008@gmail.com.`
+              `Network error while verifying payment. Please email your Payment ID (${response.razorpay_payment_id || 'N/A'}) to zynthestudio@gmail.com.`
             );
           }
         },
@@ -407,10 +413,10 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
 
     try {
       let bookingId = fallbackRefId;
-      let whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
+      let whatsappUrl = `https://wa.me/919081426784?text=${encodeURIComponent(
         `*Zynthe Studio Slot Reservation [${fallbackRefId}]*\n\n*Client:* ${clientName.trim()} (${clientEmail.trim()})\n*Phone:* ${clientPhone.trim() || 'Not provided'}\n*Package:* ${packageLabel}\n*Amount:* ${formattedInr} (~$${amountUsd} USD / €${amountEur} EUR)\n\nPlease share the UPI / Razorpay payment link to confirm my slot.`
       )}`;
-      let gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=divyaam2008@gmail.com&su=${encodeURIComponent(
+      let gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=zynthestudio@gmail.com&su=${encodeURIComponent(
         `Zynthe Studio Slot Reservation: ${pkg.name} [${fallbackRefId}]`
       )}&body=${encodeURIComponent(
         `Hi Zynthe Studio,\n\nI would like to reserve my slot and receive the UPI / Razorpay payment link:\n\nReference ID: ${fallbackRefId}\nName: ${clientName.trim()}\nEmail: ${clientEmail.trim()}\nWhatsApp / Phone: ${clientPhone.trim() || 'Not provided'}\nPackage: ${packageLabel}\nAmount: ${formattedInr} INR (~$${amountUsd} USD / €${amountEur} EUR)\n\nThank you!`
@@ -440,7 +446,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
 
       if (res.ok) {
         const data = await res.json().catch(() => null);
-        if (data?.enquiry?.id) bookingId = data.enquiry.id;
+        if (data?.enquiryId || data?.enquiry?.id) bookingId = data.enquiryId || data.enquiry.id;
         if (isSafeHttpsUrl(data?.whatsappUrl)) whatsappUrl = data.whatsappUrl;
         if (isSafeHttpsUrl(data?.gmailComposeUrl)) gmailUrl = data.gmailComposeUrl;
       }
@@ -467,7 +473,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         gmailUrl,
       });
     } catch {
-      setErrorMessage('Could not connect to studio server. Please try again or email divyaam2008@gmail.com.');
+      setErrorMessage('Could not connect to studio server. Please try again or email zynthestudio@gmail.com.');
     } finally {
       setIsProcessing(false);
     }
@@ -896,7 +902,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                 {isGatewayLive
                   ? 'Powered by official Razorpay gateway with server-verified orders and 256-bit SSL encryption. Accepts Indian & International Cards, UPI, Netbanking & Wallets.'
                   : isRazorpayMeLink
-                  ? `Pay securely on our official Razorpay.me page (@divyamithileshmishra) via UPI, Cards, or Netbanking — enter ₹${amountInr.toLocaleString('en-IN')} on Razorpay, then reserve your slot below so we match your receipt.`
+                  ? `Pay securely on our official Zynthe Studio Razorpay page via UPI, Cards, or Netbanking — enter ₹${amountInr.toLocaleString('en-IN')} on Razorpay, then reserve your slot below so we match your receipt.`
                   : hostedUrl
                   ? 'Pay securely via our official Razorpay Payment Link below, or reserve your slot directly so we send your project kickoff confirmation immediately.'
                   : 'Reserve your slot instantly below — no upfront failure. Our studio immediately sends your verified UPI / Razorpay Card Payment Link & invoice to your email and WhatsApp.'}

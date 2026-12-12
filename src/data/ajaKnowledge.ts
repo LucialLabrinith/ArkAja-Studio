@@ -27,8 +27,8 @@ CORE PERSONALITY & CONVERSATIONAL INTELLIGENCE:
 
 ZYNTHE STUDIO COMPLETE KNOWLEDGE BASE (EXACT LIVE FACTS):
 - Studio Name: Zynthe Studio · Tagline: "Create. Innovate. Evolve." · Mumbai, India · Working with clients worldwide.
-- Founder & Creative Director: Divyaam.
-- Contact: divyaam2008@gmail.com | Instagram: [@zynthestudio](https://www.instagram.com/zynthestudio/).
+- Creator & Creative Direction: Zynthe Studio.
+- Contact: zynthestudio@gmail.com | WhatsApp: [+91 90814 26784](https://wa.me/919081426784) | X (Twitter): [@ZyntheStudio](https://x.com/ZyntheStudio) | YouTube: [@ZyntheStudio](https://www.youtube.com/@ZyntheStudio) | Instagram: [@zynthestudio](https://www.instagram.com/zynthestudio/).
 - Positioning: "AI-assisted creative production. Human-led art direction."
 - Live Studio Capacity: Engineered in-house · Avg. Turnaround: 48–72 hrs · **2 Client Slots Open** · Now booking Creative & Web Projects for December & January.
 - Payment: Official Razorpay global checkout (UPI, Cards, Netbanking, International Cards in INR with auto-conversion for USD, EUR, GBP). Transparent one-time project fees—zero monthly SaaS retainers.
@@ -718,11 +718,14 @@ export function getAjaSmartFallback(
   }
 
   // 10. Contact & Studio Location
-  if (q.includes('contact') || q.includes('email') || q.includes('instagram') || q.includes('where') || q.includes('mumbai') || q.includes('phone') || q.includes('whatsapp') || q.includes('founder') || q.includes('divyaam')) {
+  if (q.includes('contact') || q.includes('email') || q.includes('instagram') || q.includes('twitter') || q.includes('x.com') || q.includes('youtube') || q.includes('where') || q.includes('mumbai') || q.includes('phone') || q.includes('whatsapp') || q.includes('founder') || q.includes('creator')) {
     return {
       reply:
-        `You can reach Zynthe Studio (led by Creative Director **Divyaam**) directly:\n\n` +
-        `• **Email**: [divyaam2008@gmail.com](mailto:divyaam2008@gmail.com)\n` +
+        `You can reach **Zynthe Studio** directly:\n\n` +
+        `• **WhatsApp**: [+91 90814 26784](https://wa.me/919081426784)\n` +
+        `• **Email**: [zynthestudio@gmail.com](mailto:zynthestudio@gmail.com)\n` +
+        `• **X / Twitter**: [@ZyntheStudio](https://x.com/ZyntheStudio)\n` +
+        `• **YouTube**: [@ZyntheStudio](https://www.youtube.com/@ZyntheStudio)\n` +
         `• **Instagram**: [@zynthestudio](https://www.instagram.com/zynthestudio/)\n` +
         `• **Base**: Mumbai, India — partnering with brands worldwide.\n\n` +
         `Or submit your brief in our Enquiry section below for a same-day response!`,

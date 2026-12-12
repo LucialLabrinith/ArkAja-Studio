@@ -74,3 +74,34 @@ html.dark ::-webkit-scrollbar-thumb {
 html.dark ::-webkit-scrollbar-thumb:hover {
   background: #353b47;
 }
+
+/* Prevent fixed top navigation bar from overlapping anchored sections on mobile & desktop */
+section[id] {
+  scroll-margin-top: 7.5rem;
+}
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Lightweight GPU-only CSS float animation (zero JS main-thread overhead) */
+@keyframes zynthe-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.zynthe-float {
+  animation: zynthe-float 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zynthe-float {
+    animation: none;
+  }
+}
+

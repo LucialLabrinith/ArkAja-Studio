@@ -60,7 +60,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   return (
     <section
       id="services"
-      className={`py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b transition-colors ${
+      className={`py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b transition-colors relative overflow-hidden isolate ${
         isDark
           ? 'bg-[#0d0f12] border-[#1f2228] text-[#F3F1EC]'
           : 'bg-[#FAF8F5] border-[#E8E2D7] text-[#14171A]'
@@ -192,19 +192,20 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               <DropItem
                 key={`${activeCategory}-${service.id}`}
                 pace={paces[idx % paces.length]}
-                tilt={idx % 4 === 0 ? -0.8 : 0.8}
                 delay={delay}
                 hoverJump
+                className="min-w-0"
               >
                 {cardContent}
               </DropItem>
             ) : (
               <JumpItem
                 key={`${activeCategory}-${service.id}`}
-                height={56}
+                height={26}
                 bounce="lively"
                 delay={delay}
                 hoverJump
+                className="min-w-0"
               >
                 {cardContent}
               </JumpItem>

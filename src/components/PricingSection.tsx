@@ -19,7 +19,7 @@ import {
   Sparkles,
   CreditCard,
 } from 'lucide-react';
-import { JumpItem, DropItem, FloatWrapper, DropWords } from './KineticPrimitives';
+import { JumpItem, DropItem, DropWords } from './KineticPrimitives';
 
 interface PricingSectionProps {
   config: StudioPaymentConfig;
@@ -220,7 +220,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   return (
     <section
       id="pricing"
-      className={`py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b transition-colors ${
+      className={`py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b transition-colors relative overflow-hidden isolate ${
         isDark
           ? 'bg-[#0d0f12] border-[#1f2228] text-[#FAF8F5]'
           : 'bg-[#FAF8F5] border-[#E8E2D7] text-[#14171A]'
@@ -297,8 +297,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           ))}
         </div>
 
-        {/* Master Catalog Cards — alternating bouncy jump-up and crisp drops; signature card subtly floats */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-14 items-stretch">
+        {/* Master Catalog Cards — clean non-overlapping jump & drop cascade */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-4 mb-14 items-stretch relative isolate">
           {displayedPackages.map((pkg, idx) => {
             const isSignature = pkg.popular;
             const priceInfo = getPriceDisplay(pkg);
@@ -427,15 +427,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               return (
                 <JumpItem
                   key={`${activeTab}-${pkg.id}`}
-                  height={66}
+                  height={28}
                   bounce="lively"
                   delay={delay}
                   hoverJump
-                  className="h-full"
+                  className="h-full min-w-0"
                 >
-                  <FloatWrapper amplitude={5} duration={5.2} className="h-full">
-                    {pkgCard}
-                  </FloatWrapper>
+                  {pkgCard}
                 </JumpItem>
               );
             }
@@ -443,11 +441,11 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             return idx % 2 === 0 ? (
               <JumpItem
                 key={`${activeTab}-${pkg.id}`}
-                height={54}
+                height={24}
                 bounce="lively"
                 delay={delay}
                 hoverJump
-                className="h-full"
+                className="h-full min-w-0"
               >
                 {pkgCard}
               </JumpItem>
@@ -457,7 +455,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 pace={idx % 3 === 1 ? 'fast' : 'slow'}
                 delay={delay}
                 hoverJump
-                className="h-full"
+                className="h-full min-w-0"
               >
                 {pkgCard}
               </DropItem>

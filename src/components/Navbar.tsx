@@ -213,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-[#D8C7A5]" />
                 <span className="text-[10px] tracking-wider uppercase font-mono font-semibold">
-                  OWNER: DIVYAAM
+                  ZYNTHE STUDIO
                 </span>
               </button>
             ) : (
@@ -364,7 +364,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {isOwner ? (
                   <>
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>Owner Portal (Divyaam)</span>
+                    <span>Studio Portal (Zynthe Studio)</span>
                   </>
                 ) : (
                   <>
